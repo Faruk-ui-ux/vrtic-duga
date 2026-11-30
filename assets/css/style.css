@@ -901,9 +901,9 @@ section[id]{scroll-margin-top:96px}
 .vz-ov .vz-dlg{position:relative;left:auto;right:auto;top:auto;margin:auto}
 .vz-sc{cursor:pointer}
 .vz-dlg.is-sent .vz-h,.vz-dlg.is-sent .vz-l{display:none}
-/* Kroz godinu: oznake uvijek u jednom redu */
+/* Kroz godinu: oznake se prelamaju u više redova po potrebi */
 @media (min-width:1024px){.bd-year{margin-top:var(--space-5)}}
-@media (min-width:1280px){.bd-chips{flex-wrap:nowrap;gap:var(--space-2)}.bd-chips li{padding:0 var(--space-3);white-space:nowrap}.bd-year{flex-direction:row;align-items:center;gap:var(--space-6)}.bd-yt{flex:none;width:200px}.bd-chips{flex:1}}
+@media (min-width:1280px){.bd-chips{gap:var(--space-2)}.bd-chips li{padding:0 var(--space-3)}.bd-year{flex-direction:row;align-items:center;gap:var(--space-6)}.bd-yt{flex:none;width:200px}.bd-chips{flex:1}}
 /* hero: slika samo od 720 px, na telefonu je hero bez slike */
 @media (max-width:719px){.hro-media{display:none}}
 @media (min-width:720px){.f3-art{width:max(1600px,100vw);margin-left:calc(50% - max(1600px,100vw) / 2)}}
