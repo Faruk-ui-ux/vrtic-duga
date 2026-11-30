@@ -1,4 +1,4 @@
-/* Waldorfski dječji vrtić Duga: ponašanje stranice (bez ovisnosti, GSAP/Lenis su opcionalni) */
+/* Vrtić Duga: ponašanje stranice (bez ovisnosti, GSAP/Lenis su opcionalni) */
 (function () {
   'use strict';
 
@@ -7,7 +7,7 @@
   // Za pravo slanje bez servera upiši adresu iz Formspree / Web3Forms / sl., npr.
   // var FORM_ENDPOINT = 'https://formspree.io/f/xxxxxxxx';
   var FORM_ENDPOINT = '';
-  var FORM_TO = 'info@waldorfskivrticduga.hr';
+  var FORM_TO = 'pozdrav@vrticduga.ba';
 
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -173,7 +173,7 @@
     if (mode === 'mailto') {
       $('#vz-th').textContent = 'Skoro gotovo, ' + name + '!';
       $('#vz-when').textContent = 'Otvorio se vaš e-mail program s pripremljenom porukom. Pošaljite je da zaprimimo termin: ' + when + '.';
-      $('#vz-sub').textContent = 'Ako se ništa nije otvorilo, pišite nam na ' + FORM_TO + ' ili nazovite 021 207 081.';
+      $('#vz-sub').textContent = 'Ako se ništa nije otvorilo, pišite nam na ' + FORM_TO + ' ili nazovite 033 207 081.';
     } else {
       $('#vz-th').textContent = 'Hvala, ' + name + '!';
       $('#vz-when').textContent = 'Čekamo vas u ' + when + '.';
@@ -209,7 +209,7 @@
         .catch(function () {
           btn.disabled = false;
           var sum = $('.vz-sum', form); sum.hidden = false;
-          sum.textContent = 'Slanje nije uspjelo. Pokušajte ponovo ili nas nazovite na 021 207 081.';
+          sum.textContent = 'Slanje nije uspjelo. Pokušajte ponovo ili nas nazovite na 033 207 081.';
         });
       return;
     }
