@@ -2,7 +2,7 @@
 <html lang="hr">
 <head>
 <meta charset="utf-8">
-<title>Waldorfski dječji vrtić Duga, početna (telefon)</title>
+<title>Predškolska ustanova Bonum, početna (telefon)</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/vrtic/components/bundle.css">
 <script src="ds/vrtic/components/bundle.js"></script>
@@ -266,7 +266,7 @@ section[id]{scroll-margin-top:16px}
 .rv{flex:0 0 84vw;max-width:588px;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);background:var(--surface-card);border:var(--border-thick) solid var(--ink);border-radius:var(--radius-lg)}
 .rv-st{display:flex;gap:var(--space-1)}
 .rv-s{display:grid;place-items:center;width:26px;height:26px;color:var(--ink)}
-.rv-s .vr-icon{fill:var(--sun-500);stroke-width:2}
+.rv-s .vr-icon{fill:var(--sun-500);stroke:var(--ink);stroke-width:7;stroke-linejoin:round;paint-order:stroke}
 .rv-t{margin:0;flex:1;font:400 17px/28px var(--font-sans);letter-spacing:0;color:var(--ink);text-wrap:pretty}
 .rv-f{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"av who" "av src";align-items:center;column-gap:var(--space-4);row-gap:0;padding-top:var(--space-4);border-top:var(--border-thin) solid var(--line)}
 .rv-av{grid-area:av;align-self:start;display:grid;place-items:center;width:48px;height:48px;font:700 20px/24px var(--font-display);color:var(--ink);background:var(--t5);border:var(--border-thin) solid var(--ink);border-radius:var(--radius-pill)}
@@ -349,7 +349,7 @@ section[id]{scroll-margin-top:16px}
 
 /* hero: slika ide od samog vrha stranice, iza navigacije */
 .pg .vr-hd{position:absolute;top:0;left:0;right:0;z-index:30;background:transparent}
-.pg .vr-hd__bar{width:calc(100% - var(--space-6));max-width:1216px;margin:var(--space-3) auto;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-5);box-sizing:border-box;background:rgba(255,251,241,0.78);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,0.7);border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(43,33,64,0.12)}
+.pg .vr-hd__bar{width:calc(100% - var(--space-6));max-width:1216px;margin:var(--space-3) auto;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-5);box-sizing:border-box;background:rgba(255,251,241,0.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.7);border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(43,33,64,0.12)}
 .pg .vr-hd.is-open .vr-hd__bar{background:rgba(255,251,241,0.94)}
 .hro{position:relative;overflow:hidden;border-radius:0 0 var(--radius-xl) var(--radius-xl)}
 .hro-in{display:flex;flex-direction:column;gap:var(--space-8);padding-top:112px;padding-bottom:var(--space-16)}
@@ -444,12 +444,12 @@ section[id]{scroll-margin-top:16px}
 @container (min-width:1024px){ .zw{font-size:56px;line-height:64px} }
 .z3{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-10);align-items:center}
 .z3-ph{position:relative;margin:0 var(--space-4) var(--space-10) 0}
-.z3-big{position:relative;aspect-ratio:4 / 3;overflow:hidden;border:var(--border-thick) solid var(--ink);border-radius:46% 54% 42% 58% / 52% 38% 62% 48%;background:var(--sun-100)}
+.z3-big{position:relative;aspect-ratio:4 / 3;overflow:hidden;border:1px solid color-mix(in srgb,var(--sun-500) 65%,var(--ink));border-radius:56% 44% 52% 48% / 44% 52% 48% 56%;background:var(--sun-100)}
 .z3-big img,.z3-sm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.z3-big img{object-position:62% 45%}
-.z3-ph::before{content:"";position:absolute;inset:var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);background:var(--sun-500);border:var(--border-thick) solid var(--ink);border-radius:46% 54% 42% 58% / 52% 38% 62% 48%}
-.z3-sm{position:absolute;right:calc(-1 * var(--space-4));bottom:calc(-1 * var(--space-10));width:38%;aspect-ratio:1 / 1;overflow:hidden;border:var(--border-thick) solid var(--ink);border-radius:58% 42% 50% 50% / 48% 56% 44% 52%;background:var(--berry-100);z-index:2}
-.z3-badge{position:absolute;left:var(--space-2);bottom:var(--space-2);z-index:3;display:inline-flex;align-items:center;height:44px;padding:0 var(--space-5);font:800 19px/24px var(--font-display);letter-spacing:-0.01em;color:var(--ink);background:var(--tangerine-500);border:var(--border-thick) solid var(--ink);border-radius:var(--radius-pill);transform:rotate(-4deg)}
+.z3-big img{object-position:28% 45%}
+.z3-ph::before{content:"";position:absolute;inset:var(--space-3) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);background:var(--sun-500);border-radius:56% 44% 52% 48% / 44% 52% 48% 56%}
+.z3-sm{position:absolute;right:calc(-1 * var(--space-4));bottom:calc(-1 * var(--space-10));width:38%;aspect-ratio:1 / 1;overflow:hidden;border:1px solid color-mix(in srgb,var(--berry-500) 80%,var(--ink));border-radius:58% 42% 50% 50% / 48% 56% 44% 52%;background:var(--berry-100);z-index:2}
+.z3-badge{position:absolute;left:var(--space-2);bottom:var(--space-2);z-index:3;display:inline-flex;align-items:center;height:44px;padding:0 var(--space-5);font:800 19px/24px var(--font-display);letter-spacing:-0.01em;color:var(--ink);background:var(--tangerine-500);border:2px solid color-mix(in srgb,var(--tangerine-500) 70%,var(--ink));border-radius:var(--radius-pill);transform:rotate(-4deg)}
 .z3-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
 .z3-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);width:100%}
 .z3-i{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:var(--space-4);align-items:center;padding:var(--space-5);background:var(--t1);border-radius:var(--radius-lg)}
@@ -707,73 +707,519 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto !important}
 .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
 .lenis [data-lenis-prevent]{overscroll-behavior:contain}
+
+/* ===================== Bonum: dopune ===================== */
+.bn-mk{display:block;height:auto}
+.vr-hd__name{letter-spacing:-0.01em}
+.pg .vr-hd__name{flex:none;width:52px;height:52px;min-height:52px;overflow:hidden;font-size:0;line-height:0;color:transparent;background:url(/_blob/7b64eeb89dd032a455720be3b7e5894a) no-repeat center / contain;border-radius:8px}
+.pg .vr-hd__name:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@container (min-width:720px){ .pg .vr-hd__name{width:64px;height:64px;min-height:64px} }
+.bn-lg{display:block;width:112px;height:112px;object-fit:contain}
+
+/* uzrasti: boja po uzrastu, od najmekše do najjače */
+.ug-c.age-1{--t1:#FFE8F0;--t5:var(--berry-100)}
+.ug-c.age-2{--t1:var(--sun-100);--t5:var(--sun-500)}
+.ug-c.age-3{--t1:var(--sky-500);--t5:var(--sky-100)}
+.ug-c.age-1 .ug-age{background:var(--surface-card)}
+.ug-c.age-2 .ug-age{background:var(--sun-500)}
+.ug-c.age-3 .ug-age{background:var(--surface-100)}
+.ug-c.age-3 .small{color:var(--ink)}
+/* grupe: šira fotografija i sadržaj, fotografija se vidi cijela */
+.ug-c{padding-left:var(--space-3);padding-right:var(--space-3)}
+.ug-c .ug-ph{aspect-ratio:1 / 1}
+.ug-c.age-1 .ug-ph img{object-position:50% 90%}
+.ug-c.age-3 .ug-ph img{object-position:38% 50%}
+@container (min-width:1024px){
+ .ug-c{padding-left:var(--space-4);padding-right:var(--space-4)}
+}
+
+/* ishrana (skica) */
+.fl-g{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-10);--ink-mute:#6B6180;--green:#268A3E;--paper:#FFFDF4}
+.fl h3,.fl p,.fl ul,.fl ol{margin:0}
+.fl ul,.fl ol{padding:0;list-style:none}
+.fl button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.fl button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fl-ph{position:relative}
+.fl-fr{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:4px;background:#F1E6CC;box-shadow:0 16px 40px -8px rgba(43,33,64,.3)}
+.fl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;transform:scale(1.06);transition:opacity 900ms var(--ease-out),transform 2000ms var(--ease-out)}
+.fl-img.is-on{opacity:1;transform:scale(1)}
+.fl-badge{position:absolute;top:-24px;right:-8px;z-index:2;width:88px;height:88px;border-radius:50%;background:var(--grass-500);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 20px -4px rgba(43,33,64,.35);transform:rotate(8deg)}
+.fl-bt{font:800 28px/28px var(--font-display);letter-spacing:-0.01em}
+.fl-bn{font:600 13px/16px var(--font-sans);letter-spacing:0.02em}
+.fl-play{position:absolute;left:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(255,253,244,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px -2px rgba(43,33,64,.35)}
+.fl-play:hover{background:#fff}
+.fl-i-play{display:none}
+.fl:not(.is-on-play) .fl-i-pause{display:none}
+.fl:not(.is-on-play) .fl-i-play{display:block}
+.fl-h2{display:flex;flex-direction:column}
+.fl-h2a{color:var(--green)}
+.fl-h2b{color:var(--ink)}
+.fl-list{margin-top:var(--space-8)}
+.fl-day{border-bottom:2px solid rgba(43,33,64,.12)}
+.fl-dh{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);width:100%;min-height:68px;padding:var(--space-2) 0;text-align:left}
+.fl-dn{display:flex;flex-direction:column;align-items:flex-start}
+.fl-dd{font:800 20px/28px var(--font-display);letter-spacing:-0.01em;color:var(--ink)}
+.fl-ds{font:600 16px/24px var(--font-sans);letter-spacing:0;color:var(--ink-mute)}
+.fl-dh:hover .fl-dd{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--sun-500)}
+.fl-pm{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink-mute)}
+.fl-pm svg{transition:transform 300ms var(--ease-out)}
+.fl-day.is-open .fl-pm svg{transform:rotate(180deg)}
+.fl-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 350ms var(--ease-out)}
+.fl-day.is-open .fl-body{grid-template-rows:1fr}
+.fl-bi{min-height:0;overflow:hidden}
+.fl-day:not(.is-open) .fl-bi{visibility:hidden;transition:visibility 0s 350ms}
+.fl-sw{padding:20px 24px 40px 16px}
+.fl-slip{position:relative;max-width:none;padding:24px 20px 8px;background:var(--paper);border-radius:2px;box-shadow:0 1px 0 rgba(43,33,64,.08),0 10px 24px -6px rgba(43,33,64,.28);transform:translateY(-8px) rotate(-3deg);opacity:0;transition:transform 450ms var(--ease-out),opacity 300ms}
+.fl-day.is-open .fl-slip{transform:rotate(-1deg);opacity:1}
+.fl-tape{position:absolute;top:-12px;left:24px;width:80px;height:28px;background:rgba(255,197,46,.85);transform:rotate(-4deg)}
+.fl-ml{display:flex;flex-direction:column;gap:var(--space-4);padding-bottom:var(--space-4)}
+.fl-meal{display:flex;align-items:flex-start;gap:var(--space-3)}
+.fl-dot{flex:none;width:12px;height:12px;margin-top:6px;border-radius:50%;background:var(--c)}
+.fl-mh{display:flex;align-items:baseline;gap:var(--space-2);flex-wrap:wrap}
+.fl-mn{font:700 16px/24px var(--font-display);letter-spacing:-0.01em}
+.fl-w{font:500 14px/20px var(--font-sans);letter-spacing:0;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+.fl-x{font:400 16px/24px var(--font-sans);letter-spacing:0;color:var(--ink-soft)}
+.fl-note{margin-top:var(--space-2);max-width:520px;font:400 16px/24px var(--font-sans);letter-spacing:0;color:var(--ink-soft);text-wrap:pretty}
+.fl-note b{font-weight:600;color:var(--ink)}
+@container (min-width:480px){
+ .fl-badge{width:96px;height:96px;top:-28px;right:-16px}
+ .fl-bt{font-size:32px;line-height:32px}
+}
+@container (min-width:720px){
+ .fl-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--space-8);align-items:start}
+ .fl-dd{font-size:24px;line-height:32px}
+ .fl-dh{min-height:72px}
+}
+@container (min-width:1024px){
+ .fl-g{column-gap:var(--space-16)}
+ .fl-badge{width:112px;height:112px;top:-32px;right:-32px}
+ .fl-bt{font-size:36px;line-height:36px}
+ .fl-bn{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+ .fl-img{transition:opacity 200ms;transform:none}
+ .fl-img.is-on{transform:none}
+ .fl-body,.fl-pm svg,.fl-slip{transition:none}
+}
+
+/* izjave roditelja */
+.tm{margin-top:var(--space-16)}
+.tm-h{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);margin-bottom:var(--space-8);text-align:center}
+.tm-t{margin:0;font:700 26px/32px var(--font-display);letter-spacing:-0.01em;color:var(--ink)}
+.tm-n{margin:0;max-width:600px;font:400 15px/24px var(--font-sans);letter-spacing:0;color:var(--ink-soft);text-wrap:pretty}
+.tm-m{position:relative;overflow:hidden;margin:0 calc(-1 * var(--space-5));padding:var(--space-4) 0 var(--space-3);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tm-track{display:flex;width:max-content;animation:tm-rtl 46s linear infinite;will-change:transform}
+.tm-m:hover .tm-track,.tm-track:focus-within{animation-play-state:paused}
+@keyframes tm-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tm-l{list-style:none;margin:0;padding:0 var(--space-4) 0 0;display:flex;gap:var(--space-4)}
+.tm-c{position:relative;flex:0 0 248px;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5) var(--space-5) var(--space-4);box-sizing:border-box;background:var(--surface-card);border:var(--border-thin) solid var(--ink);border-radius:24px;box-shadow:4px 4px 0 0 var(--ink)}
+.tm-tag{position:absolute;top:calc(-1 * var(--space-3));right:var(--space-4);display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);font:700 11px/16px var(--font-sans);letter-spacing:0.09em;text-transform:uppercase;color:var(--ink);background:var(--sun-500);border:var(--border-thin) solid var(--ink);border-radius:var(--radius-pill)}
+.tm-st{display:flex;gap:2px;color:var(--ink)}
+.tm-s{display:grid;place-items:center;width:18px;height:18px}
+.tm-s .vr-icon{width:18px;height:18px}
+.tm-q{margin:0;flex:1;font:400 15px/24px var(--font-sans);letter-spacing:0;color:var(--ink-soft);text-wrap:pretty}
+.tm-f{display:flex;align-items:center;gap:var(--space-3);padding-top:var(--space-3);border-top:var(--border-thin) solid var(--line)}
+.tm-av{display:grid;place-items:center;flex:none;width:36px;height:36px;box-sizing:border-box;color:var(--ink);background:var(--t5);border:var(--border-thin) solid var(--ink);border-radius:var(--radius-pill)}
+.tm-av .vr-icon{width:18px;height:18px}
+.tm-w{display:flex;flex-direction:column;min-width:0}
+.tm-n2{font:700 15px/20px var(--font-sans);letter-spacing:0}
+.tm-g{font:400 13px/20px var(--font-sans);letter-spacing:0;color:var(--ink-soft)}
+@container (min-width:720px){ .tm-m{margin:0 calc(-1 * var(--space-8))} .tm-c{flex-basis:272px} .tm-t{font-size:32px;line-height:40px} }
+@container (min-width:1024px){ .tm-l{gap:var(--space-5);padding-right:var(--space-5)} .tm-c{flex-basis:288px} }
+@media (prefers-reduced-motion:reduce){
+ .tm-m{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+ .tm-m::-webkit-scrollbar{display:none}
+ .tm-track{animation:none;padding:0 var(--space-5)}
+ .tm-l[aria-hidden]{display:none}
+ .tm-c{scroll-snap-align:start}
+}
+
+/* gdje smo: karta i tri lokacije */
+.mapf{position:relative;display:block;overflow:hidden;background:var(--sky-100);border:var(--border-thick) solid var(--ink);border-radius:var(--radius-xl)}
+.mapf img{display:block;width:100%;height:auto}
+.mapp{position:absolute;left:46.9%;top:46.3%;transform:translate(-50%,-100%);z-index:2;line-height:0;filter:drop-shadow(0 4px 0 rgba(43,33,64,0.25))}
+.map-src{margin:var(--space-2) 0 0;font:400 13px/20px var(--font-sans);letter-spacing:0.02em;color:var(--ink-soft);text-align:right}
+.mapf{aspect-ratio:1148 / 724}
+.mapf .lcm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 350ms var(--ease-out)}
+.mapf .lcm-img.is-on{opacity:1}
+.mapp{transition:left 450ms var(--ease-out),top 450ms var(--ease-out)}
+.lcc-tabs{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.lcc .lcc-tab{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font:600 16px/24px var(--font-sans);letter-spacing:0;transition:background 200ms var(--ease-out),color 200ms var(--ease-out)}
+.lcc .lcc-tab:hover{background:rgba(255,255,255,.6)}
+.lcc .lcc-tab[aria-selected="true"]{background:var(--ink);color:var(--surface-100);font-weight:700}
+.lcc .lcc-tab:focus-visible,.lcc a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lcc-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);width:100%}
+@media (prefers-reduced-motion:reduce){ .mapf .lcm-img,.mapp,.lcc .lcc-tab{transition:none} }
+@container (min-width:1024px){ .contact--map{align-items:start} }
+
+/* forma: razlog dolaska i vrtić */
+.kinds{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+.kind{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:var(--space-4);row-gap:var(--space-1);align-items:center;padding:var(--space-4);text-align:left;background:var(--surface-card);border:var(--border-thin) solid var(--ink);border-radius:var(--radius-lg);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.kind:hover{background:var(--sun-100)}
+.kind-ic{grid-row:1 / 3;display:grid;place-items:center;width:48px;height:48px;color:var(--ink);background:var(--surface-200);border:var(--border-thin) solid var(--ink);border-radius:14px}
+.kind-t{font:700 17px/24px var(--font-sans);letter-spacing:0;color:var(--ink)}
+.kind-d{font:400 15px/20px var(--font-sans);letter-spacing:0;color:var(--ink-soft)}
+.kind[aria-pressed="true"]{background:var(--sun-500);box-shadow:inset 0 0 0 1px var(--ink),var(--shadow-press-sm)}
+.kind[aria-pressed="true"] .kind-ic{background:var(--surface-card)}
+.kind[aria-pressed="true"] .kind-d{color:var(--ink)}
+.vz .chips--v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.vz .chips--v .chip{min-height:64px;padding:var(--space-2) var(--space-1);font:700 16px/20px var(--font-sans);gap:2px}
+.vz .chips--v .chip-d{font-size:12px;line-height:16px;text-transform:none;letter-spacing:0.02em}
+.vz .chips--a{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vz .chips--a .chip{min-height:52px;font:700 16px/20px var(--font-sans);letter-spacing:0}
+.vz .chips--t{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vz-sep{height:0;margin:var(--space-1) 0;border:0;border-top:var(--border-thin) solid var(--line)}
+/* dani: zadnji red je centriran, bez usamljenog dugmeta uz lijevu ivicu */
+.vz .chips--d{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2)}
+.vz .chips--d .chip{flex:0 0 calc((100% - 2 * var(--space-2)) / 3);min-height:60px}
+@container (min-width:480px){
+ .kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vz .chips--a{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .vz .chips--a .chip{font-size:15px}
+ .vz .chips--d .chip{flex-basis:calc((100% - 4 * var(--space-2)) / 5)}
+}
+
+/* telefon: hero fotografija ispod dugmadi */
+.hro{border-radius:0}
+.hro-in{padding-top:112px;padding-bottom:var(--space-12)}
+.hro-copy{align-items:flex-start;text-align:left}
+.hro-eb{justify-content:flex-start}
+.hro-copy .lead{margin-inline:0}
+.hro-copy .btns{justify-content:stretch}
+.hro-media{position:relative;top:auto;left:auto;right:auto;height:auto;margin-top:var(--space-2);aspect-ratio:4 / 3;border:var(--border-thick) solid var(--ink);border-radius:var(--radius-xl);box-shadow:5px 5px 0 0 var(--ink)}
+.hro-media img{position:absolute;inset:0;object-position:60% 40%}
+
+/* telefon: dugi pasusi uz lijevu ivicu, kratki naslovi ostaju centrirani */
+.head--c .lead,.bd-head .lead,.aj-head .lead,.tt-copy .tt-x,.tm-n{text-align:left;align-self:stretch;max-width:none}
+.head--c,.bd-head,.aj-head{align-items:center}
+.tt-copy{align-items:flex-start;text-align:left}
+.tt-btn{align-self:stretch}
+.tm-c{box-shadow:4px 4px 0 0 var(--ink)}
+.map-src{text-align:left}
+
+
+/* ===== Obavijest: ikona u zaglavlju + prozor ===== */
+.pg .nt-open{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0;margin:0;border:2px solid var(--ink);border-radius:22px;background:var(--surface-card);color:var(--ink);font:600 15px/20px var(--font-sans);letter-spacing:0.2px;cursor:pointer;transition:background 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.pg .nt-open:hover{background:var(--sun-100)}
+.pg .nt-open:active{transform:scale(0.96)}
+.pg .nt-open:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pg .nt-open .nt-lb{display:none}
+.pg .nt-open .nt-dot{position:absolute;top:-5px;right:-5px;box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:#A52E84;border:2px solid #FFFBF1}
+.pg .nt-ph{margin-left:auto;margin-right:-8px}
+.pg .nt-dk{display:none}
+@container (min-width:1024px){ .pg .nt-ph{display:none} .pg .nt-dk{display:inline-flex;padding:0 16px 0 14px} .pg .nt-dk .nt-lb{display:inline} }
+
+.pg .nt-dlg{position:fixed;inset:24px auto auto 50%;transform:translateX(-50%);margin:0;padding:0;border:0;width:min(794px,calc(100% - 32px));max-height:min(calc(100dvh - 48px),960px);overflow:auto;overscroll-behavior:contain;border-radius:28px;background:#fff;color:var(--ink);font-family:var(--font-sans);box-shadow:0 24px 80px rgba(43,33,64,0.35)}
+.pg .nt-dlg::backdrop{background:rgba(43,33,64,0.56)}
+.pg .nt-dlg[open]{animation:nt-in 240ms var(--ease-out)}
+@keyframes nt-in{from{opacity:0;transform:translateX(-50%) translateY(12px)}}
+.pg .nt-dlg .nt-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:24px 16px 8px;background:linear-gradient(90deg,#73CEA7 0 72%,#A52E84 72% 100%) top / 100% 12px no-repeat,#fff}
+.pg .nt-dlg .nt-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);font:600 16px/24px var(--font-sans);letter-spacing:0;cursor:pointer}
+.pg .nt-dlg .nt-x:hover{background:var(--sun-100)}
+.pg .nt-dlg .nt-x:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pg .nt-dlg .nt-pp{container:nt / inline-size}
+.pg .nt-dlg .nt-ob{display:flex;flex-direction:column;gap:24px;padding:0 56px 40px;color:var(--ink)}
+.pg .nt-dlg .nt-ob *{box-sizing:border-box}
+.pg .nt-dlg h2,.pg .nt-dlg h3,.pg .nt-dlg p,.pg .nt-dlg ul,.pg .nt-dlg table{margin:0}
+.pg .nt-dlg ul{padding:0;list-style:none}
+.pg .nt-dlg .nt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.pg .nt-dlg .nt-tt{display:flex;flex-direction:column;gap:8px}
+.pg .nt-dlg .nt-lb{font:700 13px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:#A52E84}
+.pg .nt-dlg .nt-h1{font:800 72px/76px var(--font-display);letter-spacing:-0.03em;color:var(--ink)}
+.pg .nt-dlg .nt-h1 span{color:#A52E84}
+.pg .nt-dlg .nt-sub{font:600 24px/32px var(--font-sans);letter-spacing:-0.01em;color:var(--ink-soft);text-wrap:balance}
+.pg .nt-dlg .nt-logo{display:block;flex:none;width:136px;height:136px;margin-top:-4px;object-fit:contain}
+.pg .nt-dlg .nt-tiles{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg .nt-dlg .nt-t{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;padding:16px 20px 20px;border:2px solid var(--ink);border-radius:20px;background:#E3F5EC}
+.pg .nt-dlg .nt-ti{grid-column:1;grid-row:1;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#73CEA7;color:var(--ink)}
+.pg .nt-dlg .nt-tl{grid-column:2;grid-row:1;align-self:center;font:700 13px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:#2F6B57}
+.pg .nt-dlg .nt-tv{grid-column:1 / 3;margin-top:8px;font:800 32px/40px var(--font-display);letter-spacing:-0.02em;color:var(--ink)}
+.pg .nt-dlg .nt-tn{grid-column:1 / 3;font:400 14px/20px var(--font-sans);letter-spacing:0;color:var(--ink)}
+.pg .nt-dlg .nt-intro{display:flex;flex-direction:column;gap:16px}
+.pg .nt-dlg .nt-p{font:400 16px/24px var(--font-sans);letter-spacing:0;color:var(--ink)}
+.pg .nt-dlg .nt-ul{display:grid;gap:12px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg .nt-dlg .nt-ul li{display:flex;align-items:flex-start;gap:12px;font:500 16px/24px var(--font-sans);letter-spacing:0;text-wrap:balance}
+.pg .nt-dlg .nt-ck{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#73CEA7;color:var(--ink)}
+.pg .nt-dlg .nt-h2{font:800 24px/32px var(--font-display);letter-spacing:-0.01em;color:var(--ink)}
+.pg .nt-dlg .nt-tb{width:100%;border-collapse:collapse;font:400 16px/24px var(--font-sans);letter-spacing:0}
+.pg .nt-dlg .nt-tb caption{text-align:left;padding-bottom:12px}
+.pg .nt-dlg .nt-tb th{padding:8px 16px 8px 0;text-align:left;font:700 13px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);border-bottom:2px solid var(--ink)}
+.pg .nt-dlg .nt-tb th:nth-child(1){width:40%}
+.pg .nt-dlg .nt-tb th:nth-child(3){width:15%}
+.pg .nt-dlg .nt-tb td{padding:12px 16px 12px 0;vertical-align:top;border-bottom:1px solid var(--ink)}
+.pg .nt-dlg .nt-tb td:first-child{font-weight:600}
+.pg .nt-dlg .nt-tb th:last-child,.pg .nt-dlg .nt-tb td:last-child{padding-right:0;text-align:right;white-space:nowrap}
+.pg .nt-dlg .nt-tb .pr{font:800 24px/32px var(--font-display);letter-spacing:-0.01em}
+.pg .nt-dlg .nt-gift{display:flex;align-items:flex-start;gap:16px;padding:20px;border:2px solid #A52E84;border-radius:20px;background:#F8E6F1}
+.pg .nt-dlg .nt-gi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#A52E84;color:#fff}
+.pg .nt-dlg .nt-gt{font:700 20px/28px var(--font-sans);letter-spacing:-0.01em;color:var(--ink);text-wrap:balance}
+.pg .nt-dlg .nt-foot{display:flex;justify-content:space-between;gap:24px;padding-top:16px;border-top:2px solid var(--ink);font:500 14px/20px var(--font-sans);letter-spacing:0;color:var(--ink)}
+.pg .nt-dlg .nt-foot b{font-weight:700}
+@container nt (max-width:759px){
+ .pg .nt-dlg .nt-ob{gap:32px;padding:0 16px 32px}
+ .pg .nt-dlg .nt-top{flex-direction:column;gap:20px}
+ .pg .nt-dlg .nt-logo{order:-1;width:80px;height:80px;margin-top:0}
+ .pg .nt-dlg .nt-h1{font-size:44px;line-height:48px}
+ .pg .nt-dlg .nt-sub{font-size:20px;line-height:28px}
+ .pg .nt-dlg .nt-tiles{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pg .nt-dlg .nt-t{grid-template-columns:40px minmax(0,1fr);column-gap:16px;row-gap:0;padding:16px}
+ .pg .nt-dlg .nt-ti{grid-row:1 / 4;width:40px;height:40px;border-radius:12px}
+ .pg .nt-dlg .nt-tl,.pg .nt-dlg .nt-tn{grid-column:2}
+ .pg .nt-dlg .nt-tv{grid-column:2;margin-top:0;font-size:28px;line-height:36px}
+ .pg .nt-dlg .nt-tn{font-size:16px;line-height:24px}
+ .pg .nt-dlg .nt-ul{grid-template-columns:minmax(0,1fr)}
+ .pg .nt-dlg .nt-tb,.pg .nt-dlg .nt-tb tbody,.pg .nt-dlg .nt-tb tr,.pg .nt-dlg .nt-tb td,.pg .nt-dlg .nt-tb caption{display:block;width:100%}
+ .pg .nt-dlg .nt-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .pg .nt-dlg .nt-tb tr{padding:16px 0;border-bottom:1px solid var(--ink)}
+ .pg .nt-dlg .nt-tb tr:first-of-type{border-top:2px solid var(--ink)}
+ .pg .nt-dlg .nt-tb td{padding:0;border:0}
+ .pg .nt-dlg .nt-tb td:last-child{text-align:left;padding-top:8px}
+ .pg .nt-dlg .nt-foot{flex-direction:column;gap:8px;font-size:16px;line-height:24px}
+}
+@media (prefers-reduced-motion:reduce){ .pg .nt-open{transition:none} .pg .nt-dlg[open]{animation:none} }
+
+/* ===== Naš prostor ===== */
+.vp-g{list-style:none;margin:0;padding:0 var(--space-1) var(--space-1) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+.vp-i{position:relative;margin:0;aspect-ratio:1 / 1;overflow:hidden;box-sizing:border-box;border:var(--border-thick) solid var(--ink);border-radius:24px;box-shadow:4px 4px 0 0 var(--ink);background:var(--sun-100)}
+.vp-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vp-1{grid-column:1 / -1;aspect-ratio:4 / 3}
+@container (min-width:720px){
+ .vp-g{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,232px);gap:var(--space-6)}
+ .vp-i{aspect-ratio:auto;border-radius:32px;box-shadow:6px 6px 0 0 var(--ink)}
+ .vp-1{grid-column:1 / span 5;grid-row:1 / span 2}
+ .vp-2{grid-column:6 / span 3;grid-row:1}
+ .vp-3{grid-column:9 / span 4;grid-row:1}
+ .vp-4{grid-column:6 / span 4;grid-row:2}
+ .vp-5{grid-column:10 / span 3;grid-row:2}
+}
+
+/* ===== Obavijest: traka na vrhu ===== */
+.pg .nb{position:relative;z-index:40;background:#A52E84;color:#fff}
+.pg .nb-in{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;grid-template-areas:"t g x";column-gap:4px;row-gap:0;align-items:center;padding:8px 4px 8px 16px}
+.pg .nb-ic{display:none}
+.pg .nb-t{grid-area:t;margin:0;padding-top:0;min-width:0;font:500 16px/24px var(--font-sans);letter-spacing:0;text-wrap:pretty}
+.pg .nb-t b{display:none;font-weight:700}
+.pg .nb-o{display:none}
+.pg .nb-w{display:block;white-space:nowrap}
+.pg .nb-n{display:none}
+.pg .nb-s{display:inline}
+.pg .nt-go{grid-area:g;justify-self:start;min-height:44px;padding:0 12px;border:2px solid #fff;border-radius:22px;background:#fff;color:#A52E84;font:700 16px/24px var(--font-sans);letter-spacing:0;cursor:pointer;transition:background 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.pg .nt-go:hover{background:#F8E6F1}
+.pg .nt-go:active{transform:scale(0.97)}
+.pg .nt-go:focus-visible,.pg .nb-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pg .nb-x{grid-area:x;align-self:center;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:transparent;color:#fff;cursor:pointer;transition:background 200ms var(--ease-out)}
+.pg .nb-x:hover{background:rgba(255,255,255,0.18)}
+.pg .vr-hd{top:var(--nbh,0px)}
+@container (max-width:339px){ .pg .nb-w{white-space:normal} }
+@container (min-width:720px){
+ .pg .nb-in{display:flex;justify-content:center;align-items:center;gap:16px;max-width:1216px;margin:0 auto;padding:8px 16px}
+ .pg .nb-ic{display:inline-flex;flex:none}
+ .pg .nb-w{display:inline;white-space:normal}
+ .pg .nb-n{display:inline}
+ .pg .nb-s{display:none}
+ .pg .nb-t b{display:inline}
+ .pg .nb-o{display:none}
+ .pg .nb-t{text-wrap:wrap}
+ .pg .nb-x{align-self:center;margin-left:8px}
+}
+@media (prefers-reduced-motion:reduce){ .pg .nt-go,.pg .nb-x{transition:none} }
+
+
+
+/* ===== Obavijest: papir, jednostavnije verzije ===== */
+.pg .nt-dlg.nv{overflow:auto}
+.pg .nt-dlg.nv:focus{outline:none}
+.pg .nt-dlg.nv *{box-sizing:border-box}
+.pg .nt-dlg.nv :where(h2,p,dl,dd,dt){margin:0}
+.pg .nt-dlg.nv .nt-pp{container:nt / inline-size}
+.pg .nt-dlg.nv .nt-lb{font:700 13px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:#A52E84}
+
+.pg .nt-dlg.vC{width:min(600px,calc(100% - 32px));background:#FFF9EE}
+.pg .vC .vc-in{padding:24px 48px 32px;border-top:8px solid #73CEA7}
+.pg .vC .vc-hd{display:flex;justify-content:space-between;align-items:center}
+.pg .vC .vc-logo{display:block;width:64px;height:64px;object-fit:contain}
+.pg .vC .vc-lb{margin-top:20px}
+.pg .vC .vc-h{margin-top:8px;font:800 36px/44px var(--font-display);letter-spacing:-0.02em;color:var(--ink);text-wrap:balance}
+.pg .vC .vc-hi{margin-top:24px;font:800 24px/32px var(--font-display);letter-spacing:-0.01em;color:#A52E84}
+.pg .vC .vc-p{margin-top:12px;font:400 18px/28px var(--font-sans);letter-spacing:0;color:var(--ink);text-wrap:pretty}
+.pg .vC .vc-p mark{padding:0 4px;border-radius:4px;background:#CDEFDD;color:var(--ink);font-weight:600;white-space:nowrap}
+.pg .vC .vc-ft{margin-top:24px;padding-top:16px;border-top:2px solid var(--ink)}
+.pg .vC .vc-fn{font:800 20px/28px var(--font-display);letter-spacing:-0.01em;color:var(--ink)}
+.pg .vC .vc-fa{font:500 14px/20px var(--font-sans);letter-spacing:0;color:var(--ink-soft)}
+.pg .nt-dlg.vC .nt-x{background:transparent}
+@container nt (max-width:559px){
+ .pg .vC .vc-in{padding:16px 16px 32px}
+ .pg .vC .vc-h{font-size:32px;line-height:40px}
+ .pg .vC .vc-p{font-size:16px;line-height:24px}
+ .pg .vC .vc-fa{font-size:16px;line-height:24px}
+}
+
+/* ===== Obavijest: prozor preko ekrana, pozadina zamućena ===== */
+.pg .nm{margin:auto;padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:var(--ink);font-family:var(--font-sans);box-shadow:0 24px 80px rgba(43,33,64,0.4)}
+.pg .nm::backdrop{background:rgba(43,33,64,0.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pg .nm[open]{animation:nm-in 320ms var(--ease-out)}
+@keyframes nm-in{from{opacity:0;transform:translateY(24px) scale(0.96)}}
+.pg .nm *{box-sizing:border-box}
+.pg .nm:focus{outline:none}
+.pg .nm :where(h2,p){margin:0}
+.pg .nm button{font-family:var(--font-sans);cursor:pointer}
+.pg .nm button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pg .nm .nm-lb{font:700 13px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase}
+.pg .nm .nm-go svg{flex:none}
+@media (prefers-reduced-motion:reduce){ .pg .nm[open]{animation:none} .pg .nm .nm-go{transition:none} }
+
+.pg .nm.nzC{width:min(640px,calc(100vw - 24px));border:2px solid var(--ink);border-radius:32px;background:var(--surface-200);color:var(--ink)}
+.pg .nzC .nzc-in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 46px 46px}
+.pg .nzC .nzc-top{align-self:stretch;display:flex;justify-content:flex-end}
+.pg .nzC .nm-go{margin-top:32px}
+.pg .nzC .nzc-ic{display:grid;place-items:center;width:80px;height:80px;margin-top:8px;border-radius:40px;background:#A52E84;color:#fff}
+.pg .nzC .nzc-ic svg{width:40px;height:40px}
+.pg .nzC .nm-lb{margin-top:24px;color:#A52E84}
+.pg .nzC .nzc-h{margin-top:8px;font:800 44px/52px var(--font-display);letter-spacing:-0.03em;color:var(--ink);text-wrap:balance}
+.pg .nzC .nzc-d{margin-top:16px;font:800 32px/40px var(--font-display);letter-spacing:-0.02em;color:#A52E84}
+.pg .nzC .nzc-p{margin-top:8px;font:400 18px/28px var(--font-sans);letter-spacing:0;color:var(--ink);text-wrap:balance}
+@media (max-width:719px){
+ .pg .nzC .nzc-in{padding:16px 20px 32px}
+ .pg .nzC .nzc-h{font-size:36px;line-height:44px}
+ .pg .nzC .nzc-d{font-size:28px;line-height:36px}
+ .pg .nzC .nzc-p{font-size:16px;line-height:24px}
+ .pg .nzC .nm-go{width:100%}
+}
+/* ===== kartice: tanka ivica u tonu kartice umjesto crne ===== */
+.ug-c,.aj-c,.z3-i,.tm-c{--bd:color-mix(in srgb,var(--t5,var(--sun-500)) 80%,var(--ink));border:1px solid var(--bd);box-shadow:4px 4px 0 0 var(--bd)}
+.ug-c.age-1{--bd:color-mix(in srgb,var(--berry-500) 80%,var(--ink))}
+.ug-c.age-3{--bd:color-mix(in srgb,var(--sky-500) 70%,var(--ink))}
+.ug-ph,.ug-age,.aj-ic,.z3-ic,.tm-av{border:1px solid var(--bd)}
+.tm-tag{border:1px solid color-mix(in srgb,var(--sun-500) 80%,var(--ink))}
+/* ===== ostale kartice: isti meki okvir ===== */
+.bd-c{--bd:color-mix(in srgb,var(--t5,var(--sun-500)) 80%,var(--ink))}
+.bd-year{--bd:color-mix(in srgb,var(--tangerine-500) 70%,var(--ink))}
+.bd-ph{--bd:color-mix(in srgb,var(--sun-500) 80%,var(--ink))}
+.bd-c,.bd-ph,.bd-year{border:1px solid var(--bd);box-shadow:4px 4px 0 0 var(--bd)}
+.bd-ic{border:1px solid var(--bd)}
+.bd-chips li{border:1px solid color-mix(in srgb,var(--sun-500) 70%,var(--ink))}
+.vr-cc__ic{border:1px solid color-mix(in srgb,var(--t-500) 75%,var(--ink))}
+.vp-i,.vp-i{--bd:color-mix(in srgb,var(--sun-500) 80%,var(--ink));border:1px solid var(--bd);box-shadow:4px 4px 0 0 var(--bd)}
+@container (min-width:720px){ .vp-i{box-shadow:4px 4px 0 0 var(--bd)} }
+/* ===== dugmad: tanja ivica u tonu dugmeta umjesto crne ===== */
+.pg .vr-btn{--bd:color-mix(in srgb,var(--ink) 55%,#fff);border-width:2px;border-color:var(--bd);box-shadow:0 4px 0 0 var(--bd)}
+.pg .vr-btn--primary,.pg .aj-btn{--bd:color-mix(in srgb,var(--sun-500) 65%,var(--ink))}
+.pg .vr-btn--berry{--bd:color-mix(in srgb,var(--berry-500) 65%,var(--ink))}
+.pg .vr-btn--sky{--bd:color-mix(in srgb,var(--sky-500) 65%,var(--ink))}
+.pg .vr-btn--grass{--bd:color-mix(in srgb,var(--grass-500) 65%,var(--ink))}
+.pg .vr-btn--sm{box-shadow:0 3px 0 0 var(--bd)}
+.pg .vr-btn:hover{box-shadow:0 3px 0 0 var(--bd)}
+.pg .vr-btn--sm:hover{box-shadow:0 2px 0 0 var(--bd)}
+.pg .vr-btn:active{box-shadow:0 0 0 0 var(--bd)}
+.pg .f-ic a,.pg .nt-open{border-color:color-mix(in srgb,var(--ink) 55%,#fff)}
+.pg .lcc .lcc-tab{border-color:color-mix(in srgb,var(--t-500,var(--sky-500)) 65%,var(--ink))}
+.pg .lcc .lcc-tab[aria-selected="true"]{border-color:var(--ink)}
+/* ===== obavijest (prozor): boje sajta umjesto ljubičaste ===== */
+.pg .nm.nzC{border:1px solid color-mix(in srgb,var(--sun-500) 65%,var(--ink))}
+.pg .nzC .nzc-ic{background:var(--sun-500);color:var(--ink);border:1px solid color-mix(in srgb,var(--sun-500) 65%,var(--ink))}
+.pg .nzC .nm-lb{color:var(--ink)}
+.pg .nzC .nzc-d{color:var(--ink);padding:0 var(--space-2);background:linear-gradient(transparent 62%,var(--sun-500) 62% 92%,transparent 92%)}
+.pg .nm .nm-x{width:48px;min-width:48px;padding:0}
+
+/* Osmo animacije: maskirano otkrivanje naslova, magnetna dugmad */
+.mk-w{display:inline-block;overflow:hidden;vertical-align:top;padding:0.14em 0.06em;margin:-0.14em -0.06em}
+.mk-i{display:inline-block}
+.mk-pre .mk-i{transform:translateY(110%)}
+.pg .vr-btn{translate:var(--mx) var(--my)}
+
+/* Forma "Zakažite posjetu": stranica se ne skrola dok je otvorena, forma ima vlastiti skrol */
+html.vz-lock{overflow:clip;scrollbar-gutter:stable}
+html.vz-lock body{overflow:clip}
+.vz-sc{touch-action:none}
+.pg .vz-dlg{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pg .bd-chips{flex-wrap:wrap}
 </style>
 </helmet>
 <div class="pg">
-<x-import component-from-global-scope="Vrtic.SiteHeader" name="Vrtić Duga" links="{{ links }}" cta-label="Dogovorite posjet" cta-href="#posjeta"></x-import>
-<section class="hro" aria-labelledby="naslov"><div class="wrap hro-in"><div class="hro-copy"><p class="hro-eb"><span class="hro-dash" aria-hidden="true"></span>Waldorfski vrtić u Splitu<span class="hro-dash" aria-hidden="true"></span></p><h1 id="naslov" class="h1">Prirodno okruženje za sretno i sigurno djetinjstvo</h1><p class="lead">Jedna mješovita grupa djece od 3 do 7 godina, boravak na zraku po svakom vremenu i dan koji ima svoj ritam. U Splitu od 1996.</p><div class="btns"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Dogovorite posjet</x-import><x-import component-from-global-scope="Vrtic.Button" variant="outline" size="lg" href="#dan">Pogledajte dan u vrtiću</x-import></div></div></div></section>
-<section class="sec alt" id="grupe" style="padding-bottom: 0px"><div class="wrap"><div class="head head--c"><h2 class="h2">Jedna grupa, djeca od 3 do 7 godina</h2><p class="lead">Oko 20 djece, mlađi i stariji zajedno. Mlađi uče gledajući starije, stariji se brinu o mlađima. Tako radimo od 1996.</p></div><div class="ug"><article class="ug-c t-berry"><span class="ug-age">3–4 g.</span><div class="ug-ph"><img src="/_blob/8c6abf1b17574f36a86c95d91b3c405d" alt="Djevojčica s bojom na licu se smije"></div><h3 class="h3">Najmlađi</h3><p class="small">Topla prilagodba uz starije u grupi. Uče oponašanjem, kroz igru, pjesmu i ritam dana.</p></article><article class="ug-c t-grass"><span class="ug-age">4–5 g.</span><div class="ug-ph"><img src="/_blob/1922cec430a123109bf9fb01ed3bf1fb" alt="Dijete slaže drvene kocke na stolu"></div><h3 class="h3">Srednji</h3><p class="small">Igra uloga i duže aktivnosti: kolo, slikanje i rad s pčelinjim voskom. Sve više rade sami.</p></article><article class="ug-c t-sky"><span class="ug-age">5–7 g.</span><div class="ug-ph"><img src="/_blob/019abab5690109bd3f77ca827553e9a1" alt="Djevojčica gleda kroz lupu"></div><h3 class="h3">Predškolci</h3><p class="small">Zadnje godine prije škole. Pomažu mlađima, rade ručni rad i duže se drže jednog zadatka.</p></article></div><div class="ug-cta"><p class="ug-cta-t">Pitajte nas sve o upisu ili dođite na razgovor.</p><div class="ug-cta-b"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta">Dogovorite posjet</x-import><x-import component-from-global-scope="Vrtic.Button" variant="outline" size="lg" href="tel:+38521207081">Nazovite 021 207 081</x-import></div></div><div class="princ"></div><figure class="qt"></figure></div></section>
-<section class="sec aj" aria-labelledby="aj-h"><div class="wrap aj-in"><svg class="aj-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="aj-blob-l" clipPathUnits="objectBoundingBox"><path d="M0.9415 0.3388C0.9775 0.4342 0.9433 0.5846 0.8963 0.6844C0.8493 0.7841 0.7553 0.9039 0.6596 0.9371C0.5638 0.9703 0.4218 0.9295 0.3216 0.8835C0.2214 0.8375 0.0955 0.7561 0.0585 0.6612C0.0215 0.5662 0.0519 0.4119 0.0994 0.3137C0.1469 0.2154 0.2468 0.1053 0.3437 0.0717C0.4405 0.0382 0.5808 0.0677 0.6804 0.1122C0.7800 0.1567 0.9055 0.2435 0.9415 0.3388Z"></path></clipPath><clipPath id="aj-blob-r" clipPathUnits="objectBoundingBox"><path d="M0.8685 0.7521C0.8090 0.8430 0.6883 0.9451 0.5866 0.9619C0.4850 0.9788 0.3484 0.9158 0.2585 0.8530C0.1686 0.7902 0.0672 0.6849 0.0473 0.5849C0.0274 0.4849 0.0782 0.3443 0.1392 0.2532C0.2003 0.1621 0.3134 0.0551 0.4134 0.0381C0.5133 0.0210 0.6505 0.0878 0.7388 0.1509C0.8272 0.2140 0.9219 0.3166 0.9435 0.4168C0.9651 0.5170 0.9280 0.6613 0.8685 0.7521Z"></path></clipPath></defs></svg><svg class="aj-sun" viewBox="0 0 132 132" aria-hidden="true" focusable="false" fill="none" stroke="#FF8F45" stroke-width="4" stroke-linecap="round"><circle cx="66" cy="66" r="26"></circle><path d="M57 62v2M75 62v2"></path><path d="M56 73q10 9 20 0"></path><path d="M66 18v12M66 102v12M18 66h12M102 66h12M32 32l8 8M92 92l8 8M100 32l-8 8M40 92l-8 8"></path></svg><svg class="aj-plane" viewBox="0 0 240 96" aria-hidden="true" focusable="false" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M150 8 222 28 164 70 156 46 222 28M156 46 140 58 150 8"></path><path d="M4 90C40 96 70 80 84 58 96 40 70 34 74 52 78 68 112 66 140 58" stroke-dasharray="3 9"></path></svg><div class="aj-head"><h2 id="aj-h" class="h2">Što radimo s <span class="aj-acc">djecom?<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="#FF8F45" stroke-width="4" stroke-linecap="round"><path d="M3 8C45 2 120 2 197 6"></path></svg></span></h2><p class="lead">Kroz dan se izmjenjuju vođene aktivnosti i slobodna igra.</p></div><div class="aj-phs"><figure class="aj-ph aj-l"><span class="aj-bl" aria-hidden="true"></span><span class="aj-fr"><img src="/_blob/8c6abf1b17574f36a86c95d91b3c405d" alt="Nasmijana djevojčica s bojom na licu"></span></figure><figure class="aj-ph aj-r"><span class="aj-bl" aria-hidden="true"></span><span class="aj-fr"><img src="/_blob/f473242e4a61468f3f15c686ee7697c1" alt="Nasmijani dječak se igra na tepihu" style="object-position:100% 40%"></span></figure></div><ul class="aj-g"><li class="aj-c aj-berry"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="blocks" size="34"></x-import></span><h3 class="aj-t">Slobodna igra</h3><p class="aj-d">Naizmjenično s vođenim aktivnostima</p></li><li class="aj-c aj-sky"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="book" size="34"></x-import></span><h3 class="aj-t">Priče i bajke</h3><p class="aj-d">Zagonetke, recitacije i brzalice</p></li><li class="aj-c aj-tang"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="music" size="34"></x-import></span><h3 class="aj-t">Pjesma i glazba</h3><p class="aj-d">Pjevanje i ritmičke igre</p></li><li class="aj-c aj-grass"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="users" size="34"></x-import></span><h3 class="aj-t">Euritmija</h3><p class="aj-d">Pokret, igre prstima i kolo</p></li><li class="aj-c aj-lilac"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="pencil" size="34"></x-import></span><h3 class="aj-t">Slikanje</h3><p class="aj-d">Akvarel i voštani pastel</p></li><li class="aj-c aj-grass"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="heart" size="34"></x-import></span><h3 class="aj-t">Ručni rad</h3><p class="aj-d">Pčelinji vosak, vezenje i šivanje lutaka</p></li><li class="aj-c aj-berry"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="34"></x-import></span><h3 class="aj-t">Lutkarske predstave</h3><p class="aj-d">Priče oživljene lutkama</p></li><li class="aj-c aj-sky"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="sun" size="34"></x-import></span><h3 class="aj-t">Na zraku</h3><p class="aj-d">Livada, igralište i šetnje po svakom vremenu</p></li></ul><div class="aj-cta"><a class="vr-btn vr-btn--lg aj-btn" href="#dan">Pogledajte dan u vrtiću<x-import component-from-global-scope="Vrtic.Icon" name="arrow" size="22"></x-import></a></div></div></section>
-<section class="sec alt tt" id="odgojiteljica" aria-labelledby="tt-h"><div class="wrap"><div class="tt-g"><figure class="tt-ph"><img src="/_blob/27b6bb6e3fcd0ca28429b9f6dc1111ce" alt="Nasmijana odgojiteljica stoji iza dvoje djece koja crtaju za stolom"></figure><div class="tt-copy"><h2 id="tt-h" class="h2">Odgojiteljica kao <span class="tt-hl">uzor</span></h2><p class="tt-x">Do sedme godine djeca najviše uče oponašanjem. Zato odgojiteljica pred njima pjeva, slika, radi s pčelinjim voskom i šije lutke, a djeca joj se pridruže kad požele.</p><p class="tt-x">Dan ima isti redoslijed, pa dijete zna što slijedi. Na tome stoje i druga načela vrtića: ritam i ponavljanje te zahvalnost i poštovanje.</p><div class="tt-btn"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Dogovorite posjet</x-import></div></div></div></div></section>
-<section class="sec bd" id="dan" aria-labelledby="dan-h"><div class="wrap"><div class="bd-head"><h2 id="dan-h" class="h2">Dan u <span class="bd-hl"><span class="bd-bar" aria-hidden="true"></span><span class="bd-hw">vrtiću</span></span></h2><p class="lead">Isti ritam svaki dan, da dijete zna što slijedi.</p></div><div class="bd-grid"><figure class="bd-ph"><img src="/_blob/cf6438ae3bf59532bb5709d763ebc2b3" alt="Djeca sjede na tepihu u sobi i dižu ruke dok odgojiteljica čita" width="1536" height="1024"></figure><article class="bd-c t-sun"><div class="bd-top"><span class="bd-ic"><x-import component-from-global-scope="Vrtic.Icon" name="sun" size="26"></x-import></span><span class="bd-w">Od 07:30</span></div><h3 class="bd-t">Jutro</h3><p class="bd-x">Dolazak i slobodna igra, pa kolo, pjesma ili euritmija.</p></article><article class="bd-c t-grass"><div class="bd-top"><span class="bd-ic"><x-import component-from-global-scope="Vrtic.Icon" name="plate" size="26"></x-import></span><span class="bd-w">Prije ručka</span></div><h3 class="bd-t">Podne</h3><p class="bd-x">Boravak na zraku po svakom vremenu, pa obrok kuhan u vrtiću.</p></article><article class="bd-c t-lilac bd-wide"><div class="bd-top"><span class="bd-ic"><x-import component-from-global-scope="Vrtic.Icon" name="pencil" size="26"></x-import></span><span class="bd-w">Do 16:30</span></div><h3 class="bd-t">Poslije podne</h3><p class="bd-x">Slikanje, vosak ili ručni rad, pa slobodna igra i odlazak kući.</p></article></div><div class="bd-year"><div class="bd-yt"><h3 class="bd-yh">Kroz godinu</h3><p class="bd-yx">Svečanosti i dva izleta.</p></div><ul class="bd-chips"><li>Miholje</li><li>Martinje</li><li>Sveti Nikola</li><li>Božić</li><li>Poklade</li><li>Uskrs</li><li>Duhovi</li><li>Ivanje</li></ul></div><div class="bd-cta"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Dogovorite posjet</x-import></div></div></section>
+<div class="nb" role="region" aria-label="Obavijest za roditelje"><div class="nb-in"><span class="nb-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0112 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"></path><path d="M10 19a2 2 0 004 0"></path></svg></span><p class="nb-t"><b>Obavijest za roditelje:</b> <span class="nb-w">Obavijest, 23.12.&nbsp;u&nbsp;10h</span></p><button type="button" class="nt-go">Pročitajte<span class="nb-o"> obavijest</span></button><button type="button" class="nb-x" data-nb-close="" aria-label="Sakrij obavijest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+<x-import component-from-global-scope="Vrtic.SiteHeader" name="Bonum" links="{{ links }}" cta-label="Zakažite posjetu" cta-href="#posjeta"></x-import>
+<dialog class="nm nzC" id="nm" aria-labelledby="nm-h" tabindex="-1" autofocus=""><div class="nzc-in"><div class="nzc-top"><button type="button" class="nm-x vr-btn vr-btn--outline" data-nm-close="" aria-label="Zatvori obavijest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><span class="nzc-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0112 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"></path><path d="M10 19a2 2 0 004 0"></path></svg></span><p class="nm-lb">Obavijest za roditelje</p><h2 class="nzc-h" id="nm-h">Novogodišnja smicalica</h2><p class="nzc-d">srijeda, 23.12. u 10h</p><p class="nzc-p">Cijena je 15 KM po djetetu. Uplatu predajte odgajateljicama do 21.12.</p><button type="button" class="nm-go vr-btn vr-btn--primary vr-btn--lg">Pročitajte obavijest<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></dialog>
+<dialog class="nt-dlg nv vC" id="nt-dlg" aria-labelledby="nt-h" tabindex="-1" data-lenis-prevent=""><div class="nt-pp"><div class="vc-in"><div class="vc-hd"><img class="vc-logo" src="/_blob/7b64eeb89dd032a455720be3b7e5894a" alt="Bonum, logo" width="64" height="64"><button type="button" class="nt-x" data-nt-close="" aria-label="Zatvori obavijest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Zatvori</span></button></div><p class="nt-lb vc-lb">Obavijest za roditelje</p><h2 class="vc-h" id="nt-h">Novogodišnja smicalica</h2><p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>srijedu, 23.12.2026. u 10 sati</mark> u vrtić dolaze glumci Udruženja Theater Factory (Snežana Bogićević, Ana Mia Karić, Jasenko Pašić i Adnan Kreso) s veselom novogodišnjom predstavom. Djeca učestvuju od prve minute, a poslije se slikaju s Djedom Mrazom.</p><p class="vc-p">Cijena je <mark>15 KM po djetetu</mark>. Za mlađu jasličku grupu (1–2 god.) predstava je besplatna, pa se plaća samo slikanje, <mark>5 KM</mark>. Uplatu predajte odgajateljicama <mark>do 21.12.</mark></p><p class="vc-p">Ako želite, donesite paketić za dijete u vrtić do ponedjeljka 21.12., s imenom djeteta.</p><div class="vc-ft"><p class="vc-fn">Predškolska ustanova Bonum</p><p class="vc-fa">Alipašina 22a, 71000 Sarajevo · 033 565 255 · info@vrticbonum.org</p></div></div></div></dialog>
 
-<section class="sec" id="zasto"><div class="wrap"><div class="head head--c"><h2 class="h2 zw"><span>Zašto roditelji</span> <span>biraju Dugu</span></h2><p class="lead">Što roditelji traže kad biraju vrtić, i što od toga imamo.</p></div><div class="z3"><figure class="z3-ph"><div class="z3-big"><img src="/_blob/2bb467f333e2e4862f732ad8de02a262" alt="Troje djece se igra u pješčaniku u vrtu"></div><div class="z3-sm"><img src="/_blob/d1d1bb6fb266dcffef2e6cc5d2f20eea" alt="Dijete i odgojiteljica crtaju za stolom"></div><span class="z3-badge">Od 1996.</span></figure><div class="z3-copy"><ul class="z3-l"><li class="z3-i t-berry"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="heart" size="28"></x-import></span><h3 class="h3">Požrtvovnost</h3><p class="small">Odgojiteljice daju sebe djeci i rade s puno srca.</p></li><li class="z3-i t-grass"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="book" size="28"></x-import></span><h3 class="h3">Dobar odgoj</h3><p class="small">Zahvalnost i poštovanje djeca uče gledajući odrasle.</p></li><li class="z3-i t-lilac"><span class="z3-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path></svg></span><h3 class="h3">Spavanje</h3><p class="small">Odmor kad ga dijete treba, da ostatak dana ima snage.</p></li><li class="z3-i t-sky"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="users" size="28"></x-import></span><h3 class="h3">Odrastanje</h3><p class="small">Mlađi uče od starijih, a stariji uče brinuti se za druge.</p></li><li class="z3-i t-sun"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="music" size="28"></x-import></span><h3 class="h3">Ritam</h3><p class="small">Dijete zna što slijedi, pa se osjeća sigurno.</p></li><li class="z3-i t-tangerine"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="sun" size="28"></x-import></span><h3 class="h3">Svjež zrak</h3><p class="small">Vani po svakom vremenu, uz igru i kretanje.</p></li></ul></div></div><div class="z3-cta"><p class="z3-cta-t">Imate pitanja? Dođite na razgovor ili nas nazovite.</p><div class="z3-btn"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Dogovorite posjet</x-import><x-import component-from-global-scope="Vrtic.Button" variant="outline" size="lg" href="tel:+38521207081">Nazovite 021 207 081</x-import></div></div></div></section>
-<section class="sec alt" id="kontakt"><div class="wrap"><div class="head head--c"><h2 class="h2">Gdje smo</h2><p class="lead">Put Skalica 47, Split.</p></div><div class="contact"><x-import component-from-global-scope="Vrtic.ContactCard" title="Waldorfski dječji vrtić Duga" hours="Pon–Pet 07:30–16:30" phone="021 207 081" email="info@waldorfskivrticduga.hr" address="Put Skalica 47, 21000 Split" tone="sky" cta-label="Otvori u Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=Put+Skalica+47%2C+21000+Split"></x-import><div class="contact-media"><div class="frame "><img src="/_blob/acbb05cbe113087641b761a6a6e1b149" alt="Igralište među drvećem"></div></div></div></div></section>
-<footer class="ft"><div class="wrap"><div class="f3-in"><svg viewBox="0 0 120 64" width="96" height="51" aria-hidden="true" focusable="false"><path d="M6 62 A54 54 0 0 1 114 62" fill="none" stroke="#FF7AA8" stroke-width="9"></path><path d="M16 62 A44 44 0 0 1 104 62" fill="none" stroke="#FF8F45" stroke-width="9"></path><path d="M26 62 A34 34 0 0 1 94 62" fill="none" stroke="#FFC52E" stroke-width="9"></path><path d="M36 62 A24 24 0 0 1 84 62" fill="none" stroke="#8ADB5A" stroke-width="9"></path><path d="M46 62 A14 14 0 0 1 74 62" fill="none" stroke="#5CC8F2" stroke-width="9"></path></svg><p class="f-name">Waldorfski dječji vrtić Duga</p><p class="f3-addr">Put Skalica 47, 21000 Split<span class="f3-dot"> · </span><span class="f3-nw">Pon–Pet 07:30–16:30</span></p>
-<nav class="f3-n" aria-label="Podnožje"><ul><li><a href="#grupe">Grupe</a></li><li><a href="#dan">Dan u vrtiću</a></li><li><a href="#zasto">Zašto Duga</a></li><li><a href="#posjeta">Posjeta</a></li><li><a href="#kontakt">Gdje smo</a></li></ul></nav><ul class="f-ic"><a href="tel:+38521207081" aria-label="Nazovite 021 207 081"><x-import component-from-global-scope="Vrtic.Icon" name="phone" size="22"></x-import><span class="f3-ct">Nazovite 021 207 081</span></a><a href="mailto:info@waldorfskivrticduga.hr" aria-label="Pošaljite e-mail"><x-import component-from-global-scope="Vrtic.Icon" name="mail" size="22"></x-import><span class="f3-ct">info@waldorfskivrticduga.hr</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Put+Skalica+47%2C+21000+Split" aria-label="Otvori u Google Maps" target="_blank" rel="noopener"><x-import component-from-global-scope="Vrtic.Icon" name="pin" size="22"></x-import><span class="f3-ct">Otvorite kartu</span></a></ul><p class="f3-bot">© 2026 Waldorfski dječji vrtić Duga<span class="f3-dot"> · </span><span class="f3-nw">Fotografije: Unsplash</span></p></div></div><svg class="f3-art" viewBox="0 0 1600 140" aria-hidden="true" focusable="false"><path d="M50 140 Q62 92 50 44" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="37" cy="100" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 37 100)"></ellipse><ellipse cx="63" cy="120" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 63 120)"></ellipse><circle cx="62" cy="44" r="9" fill="#FFC52E"></circle><circle cx="56" cy="54" r="9" fill="#FFC52E"></circle><circle cx="44" cy="54" r="9" fill="#FFC52E"></circle><circle cx="38" cy="44" r="9" fill="#FFC52E"></circle><circle cx="44" cy="34" r="9" fill="#FFC52E"></circle><circle cx="56" cy="34" r="9" fill="#FFC52E"></circle><circle cx="50" cy="44" r="8" fill="#FFC52E"></circle><path d="M130 140 Q142 83 130 26" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="117" cy="91" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 117 91)"></ellipse><ellipse cx="143" cy="111" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 143 111)"></ellipse><circle cx="142" cy="26" r="9" fill="#FF7AA8"></circle><circle cx="136" cy="36" r="9" fill="#FF7AA8"></circle><circle cx="124" cy="36" r="9" fill="#FF7AA8"></circle><circle cx="118" cy="26" r="9" fill="#FF7AA8"></circle><circle cx="124" cy="16" r="9" fill="#FF7AA8"></circle><circle cx="136" cy="16" r="9" fill="#FF7AA8"></circle><circle cx="130" cy="26" r="8" fill="#FFC52E"></circle><path d="M210 140 Q222 99 210 58" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="197" cy="107" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 197 107)"></ellipse><ellipse cx="223" cy="127" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 223 127)"></ellipse><circle cx="222" cy="58" r="9" fill="#5CC8F2"></circle><circle cx="216" cy="68" r="9" fill="#5CC8F2"></circle><circle cx="204" cy="68" r="9" fill="#5CC8F2"></circle><circle cx="198" cy="58" r="9" fill="#5CC8F2"></circle><circle cx="204" cy="48" r="9" fill="#5CC8F2"></circle><circle cx="216" cy="48" r="9" fill="#5CC8F2"></circle><circle cx="210" cy="58" r="8" fill="#FFC52E"></circle><path d="M290 140 Q302 87 290 34" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="277" cy="95" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 277 95)"></ellipse><ellipse cx="303" cy="115" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 303 115)"></ellipse><circle cx="302" cy="34" r="9" fill="#FF8F45"></circle><circle cx="296" cy="44" r="9" fill="#FF8F45"></circle><circle cx="284" cy="44" r="9" fill="#FF8F45"></circle><circle cx="278" cy="34" r="9" fill="#FF8F45"></circle><circle cx="284" cy="24" r="9" fill="#FF8F45"></circle><circle cx="296" cy="24" r="9" fill="#FF8F45"></circle><circle cx="290" cy="34" r="8" fill="#FFC52E"></circle><path d="M370 140 Q382 101 370 62" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="357" cy="109" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 357 109)"></ellipse><ellipse cx="383" cy="129" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 383 129)"></ellipse><circle cx="382" cy="62" r="9" fill="#B9A3FF"></circle><circle cx="376" cy="72" r="9" fill="#B9A3FF"></circle><circle cx="364" cy="72" r="9" fill="#B9A3FF"></circle><circle cx="358" cy="62" r="9" fill="#B9A3FF"></circle><circle cx="364" cy="52" r="9" fill="#B9A3FF"></circle><circle cx="376" cy="52" r="9" fill="#B9A3FF"></circle><circle cx="370" cy="62" r="8" fill="#FFC52E"></circle><path d="M450 140 Q462 90 450 40" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="437" cy="98" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 437 98)"></ellipse><ellipse cx="463" cy="118" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 463 118)"></ellipse><circle cx="462" cy="40" r="9" fill="#8ADB5A"></circle><circle cx="456" cy="50" r="9" fill="#8ADB5A"></circle><circle cx="444" cy="50" r="9" fill="#8ADB5A"></circle><circle cx="438" cy="40" r="9" fill="#8ADB5A"></circle><circle cx="444" cy="30" r="9" fill="#8ADB5A"></circle><circle cx="456" cy="30" r="9" fill="#8ADB5A"></circle><circle cx="450" cy="40" r="8" fill="#FFC52E"></circle><path d="M530 140 Q542 100 530 60" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="517" cy="108" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 517 108)"></ellipse><ellipse cx="543" cy="128" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 543 128)"></ellipse><circle cx="542" cy="60" r="9" fill="#FFC52E"></circle><circle cx="536" cy="70" r="9" fill="#FFC52E"></circle><circle cx="524" cy="70" r="9" fill="#FFC52E"></circle><circle cx="518" cy="60" r="9" fill="#FFC52E"></circle><circle cx="524" cy="50" r="9" fill="#FFC52E"></circle><circle cx="536" cy="50" r="9" fill="#FFC52E"></circle><circle cx="530" cy="60" r="8" fill="#FFC52E"></circle><path d="M610 140 Q622 85 610 30" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="597" cy="93" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 597 93)"></ellipse><ellipse cx="623" cy="113" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 623 113)"></ellipse><circle cx="622" cy="30" r="9" fill="#FF7AA8"></circle><circle cx="616" cy="40" r="9" fill="#FF7AA8"></circle><circle cx="604" cy="40" r="9" fill="#FF7AA8"></circle><circle cx="598" cy="30" r="9" fill="#FF7AA8"></circle><circle cx="604" cy="20" r="9" fill="#FF7AA8"></circle><circle cx="616" cy="20" r="9" fill="#FF7AA8"></circle><circle cx="610" cy="30" r="8" fill="#FFC52E"></circle><path d="M690 140 Q702 97 690 54" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="677" cy="105" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 677 105)"></ellipse><ellipse cx="703" cy="125" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 703 125)"></ellipse><circle cx="702" cy="54" r="9" fill="#5CC8F2"></circle><circle cx="696" cy="64" r="9" fill="#5CC8F2"></circle><circle cx="684" cy="64" r="9" fill="#5CC8F2"></circle><circle cx="678" cy="54" r="9" fill="#5CC8F2"></circle><circle cx="684" cy="44" r="9" fill="#5CC8F2"></circle><circle cx="696" cy="44" r="9" fill="#5CC8F2"></circle><circle cx="690" cy="54" r="8" fill="#FFC52E"></circle><path d="M770 140 Q782 88 770 36" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="757" cy="96" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 757 96)"></ellipse><ellipse cx="783" cy="116" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 783 116)"></ellipse><circle cx="782" cy="36" r="9" fill="#FF8F45"></circle><circle cx="776" cy="46" r="9" fill="#FF8F45"></circle><circle cx="764" cy="46" r="9" fill="#FF8F45"></circle><circle cx="758" cy="36" r="9" fill="#FF8F45"></circle><circle cx="764" cy="26" r="9" fill="#FF8F45"></circle><circle cx="776" cy="26" r="9" fill="#FF8F45"></circle><circle cx="770" cy="36" r="8" fill="#FFC52E"></circle><path d="M850 140 Q862 94 850 48" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="837" cy="102" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 837 102)"></ellipse><ellipse cx="863" cy="122" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 863 122)"></ellipse><circle cx="862" cy="48" r="9" fill="#B9A3FF"></circle><circle cx="856" cy="58" r="9" fill="#B9A3FF"></circle><circle cx="844" cy="58" r="9" fill="#B9A3FF"></circle><circle cx="838" cy="48" r="9" fill="#B9A3FF"></circle><circle cx="844" cy="38" r="9" fill="#B9A3FF"></circle><circle cx="856" cy="38" r="9" fill="#B9A3FF"></circle><circle cx="850" cy="48" r="8" fill="#FFC52E"></circle><path d="M930 140 Q942 84 930 28" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="917" cy="92" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 917 92)"></ellipse><ellipse cx="943" cy="112" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 943 112)"></ellipse><circle cx="942" cy="28" r="9" fill="#8ADB5A"></circle><circle cx="936" cy="38" r="9" fill="#8ADB5A"></circle><circle cx="924" cy="38" r="9" fill="#8ADB5A"></circle><circle cx="918" cy="28" r="9" fill="#8ADB5A"></circle><circle cx="924" cy="18" r="9" fill="#8ADB5A"></circle><circle cx="936" cy="18" r="9" fill="#8ADB5A"></circle><circle cx="930" cy="28" r="8" fill="#FFC52E"></circle><path d="M1010 140 Q1022 98 1010 56" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="997" cy="106" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 997 106)"></ellipse><ellipse cx="1023" cy="126" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1023 126)"></ellipse><circle cx="1022" cy="56" r="9" fill="#FFC52E"></circle><circle cx="1016" cy="66" r="9" fill="#FFC52E"></circle><circle cx="1004" cy="66" r="9" fill="#FFC52E"></circle><circle cx="998" cy="56" r="9" fill="#FFC52E"></circle><circle cx="1004" cy="46" r="9" fill="#FFC52E"></circle><circle cx="1016" cy="46" r="9" fill="#FFC52E"></circle><circle cx="1010" cy="56" r="8" fill="#FFC52E"></circle><path d="M1090 140 Q1102 89 1090 38" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1077" cy="97" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1077 97)"></ellipse><ellipse cx="1103" cy="117" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1103 117)"></ellipse><circle cx="1102" cy="38" r="9" fill="#FF7AA8"></circle><circle cx="1096" cy="48" r="9" fill="#FF7AA8"></circle><circle cx="1084" cy="48" r="9" fill="#FF7AA8"></circle><circle cx="1078" cy="38" r="9" fill="#FF7AA8"></circle><circle cx="1084" cy="28" r="9" fill="#FF7AA8"></circle><circle cx="1096" cy="28" r="9" fill="#FF7AA8"></circle><circle cx="1090" cy="38" r="8" fill="#FFC52E"></circle><path d="M1170 140 Q1182 95 1170 50" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1157" cy="103" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1157 103)"></ellipse><ellipse cx="1183" cy="123" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1183 123)"></ellipse><circle cx="1182" cy="50" r="9" fill="#5CC8F2"></circle><circle cx="1176" cy="60" r="9" fill="#5CC8F2"></circle><circle cx="1164" cy="60" r="9" fill="#5CC8F2"></circle><circle cx="1158" cy="50" r="9" fill="#5CC8F2"></circle><circle cx="1164" cy="40" r="9" fill="#5CC8F2"></circle><circle cx="1176" cy="40" r="9" fill="#5CC8F2"></circle><circle cx="1170" cy="50" r="8" fill="#FFC52E"></circle><path d="M1250 140 Q1262 92 1250 44" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1237" cy="100" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1237 100)"></ellipse><ellipse cx="1263" cy="120" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1263 120)"></ellipse><circle cx="1262" cy="44" r="9" fill="#FF8F45"></circle><circle cx="1256" cy="54" r="9" fill="#FF8F45"></circle><circle cx="1244" cy="54" r="9" fill="#FF8F45"></circle><circle cx="1238" cy="44" r="9" fill="#FF8F45"></circle><circle cx="1244" cy="34" r="9" fill="#FF8F45"></circle><circle cx="1256" cy="34" r="9" fill="#FF8F45"></circle><circle cx="1250" cy="44" r="8" fill="#FFC52E"></circle><path d="M1330 140 Q1342 83 1330 26" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1317" cy="91" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1317 91)"></ellipse><ellipse cx="1343" cy="111" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1343 111)"></ellipse><circle cx="1342" cy="26" r="9" fill="#B9A3FF"></circle><circle cx="1336" cy="36" r="9" fill="#B9A3FF"></circle><circle cx="1324" cy="36" r="9" fill="#B9A3FF"></circle><circle cx="1318" cy="26" r="9" fill="#B9A3FF"></circle><circle cx="1324" cy="16" r="9" fill="#B9A3FF"></circle><circle cx="1336" cy="16" r="9" fill="#B9A3FF"></circle><circle cx="1330" cy="26" r="8" fill="#FFC52E"></circle><path d="M1410 140 Q1422 99 1410 58" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1397" cy="107" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1397 107)"></ellipse><ellipse cx="1423" cy="127" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1423 127)"></ellipse><circle cx="1422" cy="58" r="9" fill="#8ADB5A"></circle><circle cx="1416" cy="68" r="9" fill="#8ADB5A"></circle><circle cx="1404" cy="68" r="9" fill="#8ADB5A"></circle><circle cx="1398" cy="58" r="9" fill="#8ADB5A"></circle><circle cx="1404" cy="48" r="9" fill="#8ADB5A"></circle><circle cx="1416" cy="48" r="9" fill="#8ADB5A"></circle><circle cx="1410" cy="58" r="8" fill="#FFC52E"></circle><path d="M1490 140 Q1502 87 1490 34" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1477" cy="95" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1477 95)"></ellipse><ellipse cx="1503" cy="115" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1503 115)"></ellipse><circle cx="1502" cy="34" r="9" fill="#FFC52E"></circle><circle cx="1496" cy="44" r="9" fill="#FFC52E"></circle><circle cx="1484" cy="44" r="9" fill="#FFC52E"></circle><circle cx="1478" cy="34" r="9" fill="#FFC52E"></circle><circle cx="1484" cy="24" r="9" fill="#FFC52E"></circle><circle cx="1496" cy="24" r="9" fill="#FFC52E"></circle><circle cx="1490" cy="34" r="8" fill="#FFC52E"></circle><path d="M1570 140 Q1582 101 1570 62" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1557" cy="109" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1557 109)"></ellipse><ellipse cx="1583" cy="129" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1583 129)"></ellipse><circle cx="1582" cy="62" r="9" fill="#FF7AA8"></circle><circle cx="1576" cy="72" r="9" fill="#FF7AA8"></circle><circle cx="1564" cy="72" r="9" fill="#FF7AA8"></circle><circle cx="1558" cy="62" r="9" fill="#FF7AA8"></circle><circle cx="1564" cy="52" r="9" fill="#FF7AA8"></circle><circle cx="1576" cy="52" r="9" fill="#FF7AA8"></circle><circle cx="1570" cy="62" r="8" fill="#FFC52E"></circle></svg></footer>
+<section class="hro" aria-labelledby="naslov"><div class="wrap hro-in"><div class="hro-copy"><p class="hro-eb"><span class="hro-dash" aria-hidden="true"></span>Privatni vrtić u Sarajevu, od 2014.<span class="hro-dash" aria-hidden="true"></span></p><h1 id="naslov" class="h1">Od prvih koraka do prvog dana škole</h1><p class="lead">Tri vrtića u Sarajevu i djeca od šest mjeseci do šest godina. Cjelodnevni i poludnevni boravak, stručni tim i engleski od malih nogu.</p><div class="btns"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Zakažite posjetu</x-import><x-import component-from-global-scope="Vrtic.Button" variant="outline" size="lg" href="#dan">Pogledajte dan u vrtiću</x-import></div></div><div class="hro-media"><img src="/_blob/f473242e4a61468f3f15c686ee7697c1" alt="Dječak se smješka u kameru dok se djeca i odgajateljica igraju na tepihu među šarenim loptama i drvenim vlakom"></div></div></section>
+<section class="sec alt" id="grupe"><div class="wrap"><div class="head head--c"><h2 class="h2">Od šest mjeseci do polaska u školu</h2><p class="lead">Tri programa, svaki po mjeri uzrasta. Dijete prelazi u sljedeći kad za to dođe vrijeme.</p></div><div class="ug"><article class="ug-c age-1"><span class="ug-age">6 mj – 3 g.</span><div class="ug-ph"><img src="/_blob/3eba49a77ed1fccec50951f451b981d7" alt="Mala djevojčica kleči na podu i slaže drvene kocke u boji"></div><h3 class="h3">Njega i odgoj</h3><p class="small">Jaslice. Prilagodba uz pedijatrijsku sestru, spavanje i obroci po ritmu djeteta.</p></article><article class="ug-c age-2"><span class="ug-age">3 – 6 g.</span><div class="ug-ph"><img src="/_blob/f6502bab4169207ba4a8e5589aa47110" alt="Djevojčica s kitom slaže drvene krugove na štapiće s brojevima, na stolu s biljkama" style="object-position:50% 50%"></div><h3 class="h3">Odgoj i obrazovanje</h3><p class="small">Igra, prve riječi na engleskom, ekologija i izleti. Dijete sve više radi samo.</p></article><article class="ug-c age-3"><span class="ug-age">5 – 6 g.</span><div class="ug-ph"><img src="/_blob/472e01930f2456adfc535aad669fa67b" alt="Djevojčica s pletenicama u školskoj uniformi piše olovkom u svesku za stolom u učionici" style="object-position:52% 50%"></div><h3 class="h3">Priprema za školu</h3><p class="small">Zadnja godina prije škole. Početni pojmovi, duži zadaci i procjena spremnosti.</p></article></div><div class="ug-cta"><p class="ug-cta-t">Pitajte nas sve o upisu ili dođite na razgovor.</p><div class="ug-cta-b"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta">Zakažite posjetu</x-import><x-import component-from-global-scope="Vrtic.Button" variant="outline" size="lg" href="tel:+38733565255">Nazovite 033 565 255</x-import></div></div></div></section>
+<section class="sec bd" id="dan" aria-labelledby="dan-h" style="background-color: var(--surface-100, #fffbf1)"><div class="wrap"><div class="bd-head"><h2 id="dan-h" class="h2">Dan u <span class="bd-hl"><span class="bd-bar" aria-hidden="true"></span><span class="bd-hw">vrtiću</span></span></h2><p class="lead">Isti ritam svaki dan, da dijete zna šta slijedi.</p></div><div class="bd-grid"><figure class="bd-ph"><img src="/_blob/cf6438ae3bf59532bb5709d763ebc2b3" alt="Djeca sjede na tepihu u sobi i dižu ruke dok odgajateljica čita" width="1536" height="1024"></figure><article class="bd-c t-sun"><div class="bd-top"><span class="bd-ic"><x-import component-from-global-scope="Vrtic.Icon" name="sun" size="26"></x-import></span><span class="bd-w">Od 07:00</span></div><h3 class="bd-t">Jutro</h3><p class="bd-x">Dolazak, doručak i jutarnji krug uz pjesmu i pokret.</p></article><article class="bd-c t-grass"><div class="bd-top"><span class="bd-ic"><x-import component-from-global-scope="Vrtic.Icon" name="plate" size="26"></x-import></span><span class="bd-w">Prije ručka</span></div><h3 class="bd-t">Podne</h3><p class="bd-x">Boravak na zraku u dvorištu, pa ručak i odmor.</p></article><article class="bd-c t-lilac bd-wide"><div class="bd-top"><span class="bd-ic"><x-import component-from-global-scope="Vrtic.Icon" name="pencil" size="26"></x-import></span><span class="bd-w">Do 18:00</span></div><h3 class="bd-t">Poslije podne</h3><p class="bd-x">Užina, radionice i slobodna igra do dolaska roditelja.</p></article></div><div class="bd-year"><div class="bd-yt"><h3 class="bd-yh">Kroz godinu</h3><p class="bd-yx">Sezonske škole, izleti i radionice.</p></div><ul class="bd-chips"><li>Skijanje</li><li>Klizanje</li><li>Izleti</li><li>Muzeji</li><li>Pozorište</li><li>Izložbe</li><li>Ples</li><li>Muzika</li><li>Likovno</li><li>Drama</li><li>Radionice</li><li>Sport</li></ul></div><div class="bd-cta"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Zakažite posjetu</x-import></div></div></section>
+<section class="sec alt" id="zasto"><div class="wrap"><div class="head head--c"><h2 class="h2 zw"><span>Zašto roditelji</span> <span>biraju Bonum</span></h2><p class="lead">Šta roditelji traže kad biraju vrtić, i šta od toga imamo.</p></div><div class="z3"><figure class="z3-ph"><div class="z3-big"><img src="/_blob/ae8f3c8b5aa0549b46a4fe7549729a55" alt="Troje djece u žutim keceljama slikaju glinom za stolom u učionici"></div><div class="z3-sm"><img src="/_blob/d1d1bb6fb266dcffef2e6cc5d2f20eea" alt="Dijete i odgajateljica crtaju za stolom"></div><span class="z3-badge">Od 2014.</span></figure><div class="z3-copy"><ul class="z3-l"><li class="z3-i t-berry"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="heart" size="28"></x-import></span><h3 class="h3">Stručni tim</h3><p class="small">Pedagog i psiholog su u ustanovi, ne samo na papiru.</p></li><li class="z3-i t-grass"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="book" size="28"></x-import></span><h3 class="h3">Razvojna mapa</h3><p class="small">Za svako dijete vodimo individualnu i grupnu mapu.</p></li><li class="z3-i t-lilac"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="28"></x-import></span><h3 class="h3">Dva jezika</h3><p class="small">Engleski i njemački kroz igru, od najmlađih.</p></li><li class="z3-i t-sky"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="users" size="28"></x-import></span><h3 class="h3">Tri vrtića</h3><p class="small">Ciglane, Stup i Novi Grad, u istoj ustanovi.</p></li><li class="z3-i t-sun"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="shield" size="28"></x-import></span><h3 class="h3">Podrška</h3><p class="small">Logoped, muzikoterapeut i savjetovanje roditelja.</p></li><li class="z3-i t-tangerine"><span class="z3-ic"><x-import component-from-global-scope="Vrtic.Icon" name="sun" size="28"></x-import></span><h3 class="h3">Dvorište</h3><p class="small">Ograđeno, u hladu, koristi se cijele godine.</p></li></ul></div></div><div class="tm"><div class="tm-h"><h3 class="tm-t">Šta kažu roditelji</h3><p class="tm-n">Mjesto za prave izjave roditelja. Tekst ispod pokazuje raspored, a zamjenjuje se stvarnim citatima uz dozvolu roditelja.</p></div><div class="tm-m"><div class="tm-track"><ul class="tm-l"><li class="tm-c t-berry"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Prvih sedmica Lana je plakala na vratima. Odgajateljica nam je svako jutro i popodne rekla kako joj je prošao dan, pa smo brzo prestali brinuti. Sad me sama vuče da što prije uđe.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Amra H.</b><span class="tm-g">mama dvogodišnje Lane</span></span></div></li><li class="tm-c t-grass"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Sin je došao s tri godine i skoro nije pričao. Poslije pola godine pjeva pjesmice iz vrtića po cijeloj kući, i na našem i na engleskom.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Dino M.</b><span class="tm-g">tata trogodišnjeg Harisa</span></span></div></li><li class="tm-c t-sky"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Meni je najvažnije da dijete jede topao obrok. Kod kuće sad jede i ono što prije nije htjela ni probati.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Selma K.</b><span class="tm-g">mama petogodišnje Ajle</span></span></div></li><li class="tm-c t-sun"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Na jesen idemo u školu, a Tarik već piše svoje ime i broji do pedeset. Nije bilo pritiska, samo igra.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Lejla B.</b><span class="tm-g">mama šestogodišnjeg Tarika</span></span></div></li></ul><ul class="tm-l" aria-hidden="true"><li class="tm-c t-berry"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Prvih sedmica Lana je plakala na vratima. Odgajateljica nam je svako jutro i popodne rekla kako joj je prošao dan, pa smo brzo prestali brinuti. Sad me sama vuče da što prije uđe.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Amra H.</b><span class="tm-g">mama dvogodišnje Lane</span></span></div></li><li class="tm-c t-grass"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Sin je došao s tri godine i skoro nije pričao. Poslije pola godine pjeva pjesmice iz vrtića po cijeloj kući, i na našem i na engleskom.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Dino M.</b><span class="tm-g">tata trogodišnjeg Harisa</span></span></div></li><li class="tm-c t-sky"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Meni je najvažnije da dijete jede topao obrok. Kod kuće sad jede i ono što prije nije htjela ni probati.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Selma K.</b><span class="tm-g">mama petogodišnje Ajle</span></span></div></li><li class="tm-c t-sun"><span class="tm-tag">primjer</span><div class="tm-st" aria-hidden="true"><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span><span class="tm-s"><x-import component-from-global-scope="Vrtic.Icon" name="star" weight="bold" size="22"></x-import></span></div><p class="tm-q">Na jesen idemo u školu, a Tarik već piše svoje ime i broji do pedeset. Nije bilo pritiska, samo igra.</p><div class="tm-f"><span class="tm-av"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="tm-w"><b class="tm-n2">Lejla B.</b><span class="tm-g">mama šestogodišnjeg Tarika</span></span></div></li></ul></div></div></div><div class="z3-cta"><p class="z3-cta-t">Imate pitanja? Dođite na razgovor ili nas nazovite.</p><div class="z3-btn"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Zakažite posjetu</x-import><x-import component-from-global-scope="Vrtic.Button" variant="outline" size="lg" href="tel:+38733565255">Nazovite 033 565 255</x-import></div></div></div></section>
+<section class="sec aj" aria-labelledby="aj-h"><div class="wrap aj-in"><svg class="aj-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="aj-blob-l" clipPathUnits="objectBoundingBox"><path d="M0.9415 0.3388C0.9775 0.4342 0.9433 0.5846 0.8963 0.6844C0.8493 0.7841 0.7553 0.9039 0.6596 0.9371C0.5638 0.9703 0.4218 0.9295 0.3216 0.8835C0.2214 0.8375 0.0955 0.7561 0.0585 0.6612C0.0215 0.5662 0.0519 0.4119 0.0994 0.3137C0.1469 0.2154 0.2468 0.1053 0.3437 0.0717C0.4405 0.0382 0.5808 0.0677 0.6804 0.1122C0.7800 0.1567 0.9055 0.2435 0.9415 0.3388Z"></path></clipPath><clipPath id="aj-blob-r" clipPathUnits="objectBoundingBox"><path d="M0.8685 0.7521C0.8090 0.8430 0.6883 0.9451 0.5866 0.9619C0.4850 0.9788 0.3484 0.9158 0.2585 0.8530C0.1686 0.7902 0.0672 0.6849 0.0473 0.5849C0.0274 0.4849 0.0782 0.3443 0.1392 0.2532C0.2003 0.1621 0.3134 0.0551 0.4134 0.0381C0.5133 0.0210 0.6505 0.0878 0.7388 0.1509C0.8272 0.2140 0.9219 0.3166 0.9435 0.4168C0.9651 0.5170 0.9280 0.6613 0.8685 0.7521Z"></path></clipPath></defs></svg><svg class="aj-sun" viewBox="0 0 132 132" aria-hidden="true" focusable="false" fill="none" stroke="#FF8F45" stroke-width="4" stroke-linecap="round"><circle cx="66" cy="66" r="26"></circle><path d="M57 62v2M75 62v2"></path><path d="M56 73q10 9 20 0"></path><path d="M66 18v12M66 102v12M18 66h12M102 66h12M32 32l8 8M92 92l8 8M100 32l-8 8M40 92l-8 8"></path></svg><svg class="aj-plane" viewBox="0 0 240 96" aria-hidden="true" focusable="false" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M150 8 222 28 164 70 156 46 222 28M156 46 140 58 150 8"></path><path d="M4 90C40 96 70 80 84 58 96 40 70 34 74 52 78 68 112 66 140 58" stroke-dasharray="3 9"></path></svg><div class="aj-head"><h2 id="aj-h" class="h2">Šta radimo s <span class="aj-acc">djecom?<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="#FF8F45" stroke-width="4" stroke-linecap="round"><path d="M3 8C45 2 120 2 197 6"></path></svg></span></h2><p class="lead">Kroz dan se izmjenjuju vođene aktivnosti i slobodna igra.</p></div><div class="aj-phs"><figure class="aj-ph aj-l"><span class="aj-bl" aria-hidden="true"></span><span class="aj-fr"><img src="/_blob/8c6abf1b17574f36a86c95d91b3c405d" alt="Nasmijana djevojčica s bojom na licu"></span></figure><figure class="aj-ph aj-r"><span class="aj-bl" aria-hidden="true"></span><span class="aj-fr"><img src="/_blob/b17f29a7dafeec35125291049f4f244f" alt="Djeca se drže za ruke u kolu na travi"></span></figure></div><ul class="aj-g"><li class="aj-c aj-berry"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="blocks" size="34"></x-import></span><h3 class="aj-t">Slobodna igra</h3><p class="aj-d">Naizmjenično s vođenim aktivnostima</p></li><li class="aj-c aj-sky"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="34"></x-import></span><h3 class="aj-t">Engleski i njemački</h3><p class="aj-d">Kroz pjesmu, igru i svakodnevne riječi</p></li><li class="aj-c aj-tang"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="music" size="34"></x-import></span><h3 class="aj-t">Art</h3><p class="aj-d">Ples, muzika, likovno i drama</p></li><li class="aj-c aj-grass"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="users" size="34"></x-import></span><h3 class="aj-t">Sport</h3><p class="aj-d">Škole skijanja i klizanja svake zime</p></li><li class="aj-c aj-lilac"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="pencil" size="34"></x-import></span><h3 class="aj-t">Početni pojmovi</h3><p class="aj-d">Brojevi, oblici i odnosi kroz igru</p></li><li class="aj-c aj-grass"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="heart" size="34"></x-import></span><h3 class="aj-t">Ekologija</h3><p class="aj-d">Briga o biljkama i okolišu</p></li><li class="aj-c aj-berry"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="book" size="34"></x-import></span><h3 class="aj-t">Izleti</h3><p class="aj-d">Muzeji, pozorišta i izložbe</p></li><li class="aj-c aj-sky"><span class="aj-ic"><x-import component-from-global-scope="Vrtic.Icon" name="sun" size="34"></x-import></span><h3 class="aj-t">Priroda</h3><p class="aj-d">Boravak na zraku svaki dan</p></li></ul><div class="aj-cta"><a class="vr-btn vr-btn--lg aj-btn" href="#ishrana">Pogledajte šta djeca jedu<x-import component-from-global-scope="Vrtic.Icon" name="arrow" size="22"></x-import></a></div></div></section>
+<section class="sec alt fl" id="ishrana" aria-labelledby="ish-h"><div class="wrap"><div class="fl-g"><div class="fl-ph"><div class="fl-fr"><img class="fl-img is-on" src="/_blob/0f5c07fb897fbcb900fc1efcf05deb83" width="800" height="1200" alt="Palenta sa sirom i pavlakom u plavoj zdjelici, uz čašu vode, kašiku i viljušku" aria-hidden="false" loading="eager"><img class="fl-img" src="/_blob/d25787bf1be4feaea2e81dea3368109a" width="800" height="1200" alt="Pahuljice s mlijekom i bananom u žutoj zdjelici, uz kašiku i viljušku" aria-hidden="true" loading="eager"><img class="fl-img" src="/_blob/4749101c17b4f07c9eee37cfecb1ee77" width="800" height="1200" alt="Bosanski lonac s mesom, krompirom i mrkvom u zelenoj zdjeli, uz čašu vode" aria-hidden="true" loading="lazy"><img class="fl-img" src="/_blob/d409ba1bfdd23157f32b1b5a3a7c4ab4" width="800" height="1200" alt="Špageti bolonjez na žutom tanjiru i zdjelica supe, uz kašiku i viljušku" aria-hidden="true" loading="lazy"><img class="fl-img" src="/_blob/49e7bbc268deeea3b27a70a1b6ccf259" width="800" height="1200" alt="Piletina s rižom na plavom tanjiru, uz zdjelicu supe i salatu od kupusa" aria-hidden="true" loading="lazy"><img class="fl-img" src="/_blob/e72269303b9736b816ba5122bf346585" width="800" height="1200" alt="Burek na zelenom tanjiru, uz zdjelicu supe i čašu jogurta" aria-hidden="true" loading="lazy"><img class="fl-img" src="/_blob/2b1b7d7e70d761b9c3c73c28b37cc6ff" width="800" height="1200" alt="Šutlija u ružičastoj zdjelici, uz čašu vode, kašiku i viljušku" aria-hidden="true" loading="lazy"><img class="fl-img" src="/_blob/466b9df5cb84168f612e62706d0f1733" width="800" height="1200" alt="Voćna salata u plavoj zdjelici, uz čašu vode, kašiku i viljušku" aria-hidden="true" loading="lazy"></div><div class="fl-badge" aria-hidden="true"><span class="fl-bt">3</span><span class="fl-bn">obroka<br>dnevno</span></div><button type="button" class="fl-play" aria-label="Zaustavite listanje slika"><svg class="fl-i-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><svg class="fl-i-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></button></div><div class="fl-tx"><h2 class="h2 fl-h2" id="ish-h"><span class="fl-h2a">Šta djeca jedu</span><span class="fl-h2b">Sedmični jelovnik</span></h2><ol class="fl-list"><li class="fl-day is-open"><h3 class="fl-dt"><button type="button" class="fl-dh" id="fl-h-pon" aria-expanded="true" aria-controls="fl-b-pon"><span class="fl-dn"><span class="fl-dd">Ponedjeljak</span><span class="fl-ds">Doručak, ručak, užina</span></span><span class="fl-pm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button></h3><div class="fl-body" id="fl-b-pon" role="region" aria-labelledby="fl-h-pon"><div class="fl-bi"><div class="fl-sw"><div class="fl-slip"><span class="fl-tape" aria-hidden="true"></span><ul class="fl-ml"><li class="fl-meal" style="--c:#FFC52E"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Doručak</span><span class="fl-w">08:30–09:00</span></p><p class="fl-x">Uljevak sa sirom, čaj</p></div></li><li class="fl-meal" style="--c:#8ADB5A"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Ručak</span><span class="fl-w">11:30–12:30</span></p><p class="fl-x">Bosanski lonac</p></div></li><li class="fl-meal" style="--c:#FF7AA8"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Užina</span><span class="fl-w">14:30–15:00</span></p><p class="fl-x">Namaz sa džemom</p></div></li></ul></div></div></div></div></li><li class="fl-day"><h3 class="fl-dt"><button type="button" class="fl-dh" id="fl-h-uto" aria-expanded="false" aria-controls="fl-b-uto"><span class="fl-dn"><span class="fl-dd">Utorak</span><span class="fl-ds">Doručak, ručak, užina</span></span><span class="fl-pm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button></h3><div class="fl-body" id="fl-b-uto" role="region" aria-labelledby="fl-h-uto"><div class="fl-bi"><div class="fl-sw"><div class="fl-slip"><span class="fl-tape" aria-hidden="true"></span><ul class="fl-ml"><li class="fl-meal" style="--c:#FFC52E"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Doručak</span><span class="fl-w">08:30–09:00</span></p><p class="fl-x">Kuhana jaja, čaj</p></div></li><li class="fl-meal" style="--c:#8ADB5A"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Ručak</span><span class="fl-w">11:30–12:30</span></p><p class="fl-x">Mini-hamburgeri, kupus salata</p></div></li><li class="fl-meal" style="--c:#FF7AA8"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Užina</span><span class="fl-w">14:30–15:00</span></p><p class="fl-x">Voćna salata</p></div></li></ul></div></div></div></div></li><li class="fl-day"><h3 class="fl-dt"><button type="button" class="fl-dh" id="fl-h-sri" aria-expanded="false" aria-controls="fl-b-sri"><span class="fl-dn"><span class="fl-dd">Srijeda</span><span class="fl-ds">Doručak, ručak, užina</span></span><span class="fl-pm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button></h3><div class="fl-body" id="fl-b-sri" role="region" aria-labelledby="fl-h-sri"><div class="fl-bi"><div class="fl-sw"><div class="fl-slip"><span class="fl-tape" aria-hidden="true"></span><ul class="fl-ml"><li class="fl-meal" style="--c:#FFC52E"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Doručak</span><span class="fl-w">08:30–09:00</span></p><p class="fl-x">Palenta sa sirom i pavlakom</p></div></li><li class="fl-meal" style="--c:#8ADB5A"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Ručak</span><span class="fl-w">11:30–12:30</span></p><p class="fl-x">Burek, jogurt</p></div></li><li class="fl-meal" style="--c:#FF7AA8"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Užina</span><span class="fl-w">14:30–15:00</span></p><p class="fl-x">Sutlija</p></div></li></ul></div></div></div></div></li><li class="fl-day"><h3 class="fl-dt"><button type="button" class="fl-dh" id="fl-h-cet" aria-expanded="false" aria-controls="fl-b-cet"><span class="fl-dn"><span class="fl-dd">Četvrtak</span><span class="fl-ds">Doručak, ručak, užina</span></span><span class="fl-pm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button></h3><div class="fl-body" id="fl-b-cet" role="region" aria-labelledby="fl-h-cet"><div class="fl-bi"><div class="fl-sw"><div class="fl-slip"><span class="fl-tape" aria-hidden="true"></span><ul class="fl-ml"><li class="fl-meal" style="--c:#FFC52E"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Doručak</span><span class="fl-w">08:30–09:00</span></p><p class="fl-x">Mlijeko, sirni namaz sa integralnim hljebom</p></div></li><li class="fl-meal" style="--c:#8ADB5A"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Ručak</span><span class="fl-w">11:30–12:30</span></p><p class="fl-x">Varivo od graha sa junetinom, salata</p></div></li><li class="fl-meal" style="--c:#FF7AA8"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Užina</span><span class="fl-w">14:30–15:00</span></p><p class="fl-x">Kolač od jabuka</p></div></li></ul></div></div></div></div></li><li class="fl-day"><h3 class="fl-dt"><button type="button" class="fl-dh" id="fl-h-pet" aria-expanded="false" aria-controls="fl-b-pet"><span class="fl-dn"><span class="fl-dd">Petak</span><span class="fl-ds">Doručak, ručak, užina</span></span><span class="fl-pm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button></h3><div class="fl-body" id="fl-b-pet" role="region" aria-labelledby="fl-h-pet"><div class="fl-bi"><div class="fl-sw"><div class="fl-slip"><span class="fl-tape" aria-hidden="true"></span><ul class="fl-ml"><li class="fl-meal" style="--c:#FFC52E"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Doručak</span><span class="fl-w">08:30–09:00</span></p><p class="fl-x">Prženice (pečene), čaj</p></div></li><li class="fl-meal" style="--c:#8ADB5A"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Ručak</span><span class="fl-w">11:30–12:30</span></p><p class="fl-x">Pečena piletina sa rižom, salata od kupusa i mrkve</p></div></li><li class="fl-meal" style="--c:#FF7AA8"><span class="fl-dot" aria-hidden="true"></span><div><p class="fl-mh"><span class="fl-mn">Užina</span><span class="fl-w">14:30–15:00</span></p><p class="fl-x">Frape od banane i kruške sa integralnim keksom</p></div></li></ul></div></div></div></div></li></ol><p class="fl-note" style="margin-top:var(--space-4)">Jelovnik je izrađen prema Smjernicama za ishranu u predškolskim ustanovama KS. Uz ručak je predjelo supa dana, osim kad je za ručak čorba ili varivo.</p></div></div></div></section>
+<section class="sec vp" id="prostor" aria-labelledby="vp-h"><div class="wrap"><div class="head head--c"><h2 class="h2" id="vp-h">Naš prostor</h2><p class="lead">Sobe u kojima djeca provode dan.</p></div><ul class="vp-g"><li class="vp-i vp-1"><img src="/_blob/74e9765122fb3013f20209a2a2f6fef3" width="1117" height="744" alt="Kutak za igru uloga: dvije drvene kućice s crvenim krovom, dječija kuhinja i tepih u plavim tonovima" loading="lazy" style="object-position:50% 50%"></li><li class="vp-i vp-2"><img src="/_blob/849d3e0d716a3ac04817929486b115ec" width="1117" height="744" alt="Garderoba s dječijim ruksacima i jaknama, kraj vrata na kojima su drvena slova koja slažu riječ Bonum" loading="lazy" style="object-position:50% 40%"></li><li class="vp-i vp-3"><img src="/_blob/c50e5b6bd2eb1da165d6c1be951365da" width="1117" height="744" alt="Učionica s tablom na kojoj piše dnevna tema „Porodica“, te stolovima i crvenim i žutim stolicama" loading="lazy" style="object-position:40% 50%"></li><li class="vp-i vp-4"><img src="/_blob/840d1a435471927734bd1d5816bd452e" width="1117" height="744" alt="Prostrana soba s kućicama za igru, policama s igračkama i stolovima kraj prozora" loading="lazy" style="object-position:50% 55%"></li><li class="vp-i vp-5"><img src="/_blob/efecc35e1f5d42a72940156e4c0f3b08" width="1117" height="744" alt="Pogled kroz sobu: kućice za igru, drveni pod i stolice u boji, uz zid s kalendarom" loading="lazy" style="object-position:55% 50%"></li></ul></div></section>
+<section class="sec alt tt" id="tim" aria-labelledby="tt-h"><div class="wrap"><div class="tt-g"><figure class="tt-ph"><img src="/_blob/27b6bb6e3fcd0ca28429b9f6dc1111ce" alt="Nasmijana odgajateljica stoji iza dvoje djece koja crtaju za stolom"></figure><div class="tt-copy"><h2 id="tt-h" class="h2">Ko je uz <span class="tt-hl">vaše dijete</span></h2><p class="tt-x">Odgajateljice su magistrice predškolskog odgoja, a uz njih su pedagog, psiholog i pedijatrijske sestre. Za svako dijete vodimo individualnu i grupnu razvojnu mapu.</p><p class="tt-x">Kad zatreba, uključujemo vanjske saradnike: logopeda, muzikoterapeuta i ortopeda. Roditeljima djece s teškoćama u razvoju nudimo savjetovanje.</p><div class="tt-btn"><x-import component-from-global-scope="Vrtic.Button" variant="primary" size="lg" href="#posjeta" icon="arrow">Zakažite posjetu</x-import></div></div></div></div></section>
+<section class="sec" id="kontakt"><div class="wrap"><div class="head head--c"><h2 class="h2">Gdje smo</h2><p class="lead">Tri vrtića u Sarajevu: Ciglane, Stup i Novi Grad.</p></div><div class="contact contact--map"><article class="vr-cc vr-tone-sky lcc" aria-label="Kontakt vrtića"><div class="lcc-tabs" role="tablist" aria-label="Izaberite vrtić"><button type="button" role="tab" class="lcc-tab" id="lcc-t-0" aria-selected="true" aria-controls="lcc-body" tabindex="0" data-addr="Alipašina 22a, 71000 Sarajevo" data-href="https://www.google.com/maps/search/?api=1&amp;query=Alipa%C5%A1ina+22a%2C+71000+Sarajevo" data-px="46.9" data-py="46.3">Bonum</button><button type="button" role="tab" class="lcc-tab" id="lcc-t-1" aria-selected="false" aria-controls="lcc-body" tabindex="-1" data-addr="Ismeta Alajbegovića Šerbe 51, Stup" data-href="https://www.google.com/maps/search/?api=1&amp;query=Ismeta+Alajbegovi%C4%87a+%C5%A0erbe+51%2C+Sarajevo" data-px="37.5" data-py="36.0">Skriveno Blago</button><button type="button" role="tab" class="lcc-tab" id="lcc-t-2" aria-selected="false" aria-controls="lcc-body" tabindex="-1" data-addr="Semira Frašte bb, Novi Grad" data-href="https://www.google.com/maps/search/?api=1&amp;query=Semira+Fra%C5%A1te+bb%2C+Sarajevo" data-px="34.6" data-py="31.9">Vrtuljak</button></div><div class="lcc-body" id="lcc-body" role="tabpanel" aria-labelledby="lcc-t-0"><ul class="vr-cc__list"><li><span class="vr-cc__ic"><x-import component-from-global-scope="Vrtic.Icon" name="clock" size="22"></x-import></span><span class="vr-cc__val">Pon–Pet 07:00–18:00</span></li><li><span class="vr-cc__ic"><x-import component-from-global-scope="Vrtic.Icon" name="phone" size="22"></x-import></span><span class="vr-cc__val"><a href="tel:033565255">033 565 255</a></span></li><li><span class="vr-cc__ic"><x-import component-from-global-scope="Vrtic.Icon" name="mail" size="22"></x-import></span><span class="vr-cc__val"><a href="mailto:info@vrticbonum.org">info@vrticbonum.org</a></span></li><li><span class="vr-cc__ic"><x-import component-from-global-scope="Vrtic.Icon" name="pin" size="22"></x-import></span><span class="vr-cc__val" id="lcc-addr" aria-live="polite">Alipašina 22a, 71000 Sarajevo</span></li></ul><a class="vr-btn vr-btn--primary vr-btn--md" id="lcc-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Alipa%C5%A1ina+22a%2C+71000+Sarajevo" target="_blank" rel="noopener">Otvorite u Google Maps</a></div></article><div class="contact-media"><div class="mapf"><img class="lcm-img is-on" src="/_blob/d8399eb01f001a68a51e579d11288d3a" alt="Karta Sarajeva s označenom lokacijom vrtića Bonum na Alipašinoj 22a, između Ciglana i Koševa" aria-hidden="false" width="1148" height="724" loading="eager"><img class="lcm-img" src="/_blob/ad4e02955837166e08855806f73bfb74" alt="Karta Stupa s označenom lokacijom vrtića Skriveno Blago u ulici Ismeta Alajbegovića Šerbe 51" aria-hidden="true" width="1148" height="724" loading="lazy"><img class="lcm-img" src="/_blob/679f72a26da71ac5b04d073ea2fc3aa6" alt="Karta Novog Grada s označenom lokacijom vrtića Vrtuljak u ulici Semira Frašte" aria-hidden="true" width="1148" height="724" loading="lazy"><span class="mapp" aria-hidden="true"><svg viewBox="0 0 44 58" width="40" height="53"><path d="M22 55C22 55 39 34 39 21A17 17 0 1 0 5 21C5 34 22 55 22 55Z" fill="#FF8F45" stroke="#2B2140" stroke-width="3" stroke-linejoin="round"></path><circle cx="22" cy="21" r="6.5" fill="#FFFBF1" stroke="#2B2140" stroke-width="3"></circle></svg></span></div><p class="map-src">Karta: Google Maps</p></div></div></div></section>
+<footer class="ft"><div class="wrap"><div class="f3-in"><img class="bn-lg" src="/_blob/7b64eeb89dd032a455720be3b7e5894a" alt="" width="112" height="112"><p class="f-name">Predškolska ustanova Bonum</p><p class="f3-addr">Alipašina 22a, 71000 Sarajevo<span class="f3-dot"> · </span><span class="f3-nw">Pon–Pet 07:00–18:00</span></p>
+<nav class="f3-n" aria-label="Podnožje"><ul><li><a href="#grupe">Uzrasti</a></li><li><a href="#dan">Dan u vrtiću</a></li><li><a href="#ishrana">Ishrana</a></li><li><a href="#posjeta">Posjeta</a></li><li><a href="#kontakt">Gdje smo</a></li></ul></nav><ul class="f-ic"><a href="tel:+38733565255" aria-label="Nazovite 033 565 255"><x-import component-from-global-scope="Vrtic.Icon" name="phone" size="22"></x-import><span class="f3-ct">Nazovite 033 565 255</span></a><a href="mailto:info@vrticbonum.org" aria-label="Pošaljite e-mail"><x-import component-from-global-scope="Vrtic.Icon" name="mail" size="22"></x-import><span class="f3-ct">info@vrticbonum.org</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alipa%C5%A1ina+22a%2C+71000+Sarajevo" aria-label="Otvorite u Google Maps" target="_blank" rel="noopener"><x-import component-from-global-scope="Vrtic.Icon" name="pin" size="22"></x-import><span class="f3-ct">Otvorite kartu</span></a></ul><p class="f3-bot">© 2026 Predškolska ustanova Bonum<span class="f3-dot"> · </span><span class="f3-nw">Fotografije: Unsplash, Pexels · Karta: Google Maps</span></p></div></div><svg class="f3-art" viewBox="0 0 1600 140" aria-hidden="true" focusable="false"><path d="M50 140 Q62 92 50 44" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="37" cy="100" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 37 100)"></ellipse><ellipse cx="63" cy="120" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 63 120)"></ellipse><circle cx="62" cy="44" r="9" fill="#FFC52E"></circle><circle cx="56" cy="54" r="9" fill="#FFC52E"></circle><circle cx="44" cy="54" r="9" fill="#FFC52E"></circle><circle cx="38" cy="44" r="9" fill="#FFC52E"></circle><circle cx="44" cy="34" r="9" fill="#FFC52E"></circle><circle cx="56" cy="34" r="9" fill="#FFC52E"></circle><circle cx="50" cy="44" r="8" fill="#FFC52E"></circle><path d="M130 140 Q142 83 130 26" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="117" cy="91" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 117 91)"></ellipse><ellipse cx="143" cy="111" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 143 111)"></ellipse><circle cx="142" cy="26" r="9" fill="#FF7AA8"></circle><circle cx="136" cy="36" r="9" fill="#FF7AA8"></circle><circle cx="124" cy="36" r="9" fill="#FF7AA8"></circle><circle cx="118" cy="26" r="9" fill="#FF7AA8"></circle><circle cx="124" cy="16" r="9" fill="#FF7AA8"></circle><circle cx="136" cy="16" r="9" fill="#FF7AA8"></circle><circle cx="130" cy="26" r="8" fill="#FFC52E"></circle><path d="M210 140 Q222 99 210 58" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="197" cy="107" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 197 107)"></ellipse><ellipse cx="223" cy="127" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 223 127)"></ellipse><circle cx="222" cy="58" r="9" fill="#5CC8F2"></circle><circle cx="216" cy="68" r="9" fill="#5CC8F2"></circle><circle cx="204" cy="68" r="9" fill="#5CC8F2"></circle><circle cx="198" cy="58" r="9" fill="#5CC8F2"></circle><circle cx="204" cy="48" r="9" fill="#5CC8F2"></circle><circle cx="216" cy="48" r="9" fill="#5CC8F2"></circle><circle cx="210" cy="58" r="8" fill="#FFC52E"></circle><path d="M290 140 Q302 87 290 34" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="277" cy="95" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 277 95)"></ellipse><ellipse cx="303" cy="115" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 303 115)"></ellipse><circle cx="302" cy="34" r="9" fill="#FF8F45"></circle><circle cx="296" cy="44" r="9" fill="#FF8F45"></circle><circle cx="284" cy="44" r="9" fill="#FF8F45"></circle><circle cx="278" cy="34" r="9" fill="#FF8F45"></circle><circle cx="284" cy="24" r="9" fill="#FF8F45"></circle><circle cx="296" cy="24" r="9" fill="#FF8F45"></circle><circle cx="290" cy="34" r="8" fill="#FFC52E"></circle><path d="M370 140 Q382 101 370 62" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="357" cy="109" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 357 109)"></ellipse><ellipse cx="383" cy="129" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 383 129)"></ellipse><circle cx="382" cy="62" r="9" fill="#B9A3FF"></circle><circle cx="376" cy="72" r="9" fill="#B9A3FF"></circle><circle cx="364" cy="72" r="9" fill="#B9A3FF"></circle><circle cx="358" cy="62" r="9" fill="#B9A3FF"></circle><circle cx="364" cy="52" r="9" fill="#B9A3FF"></circle><circle cx="376" cy="52" r="9" fill="#B9A3FF"></circle><circle cx="370" cy="62" r="8" fill="#FFC52E"></circle><path d="M450 140 Q462 90 450 40" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="437" cy="98" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 437 98)"></ellipse><ellipse cx="463" cy="118" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 463 118)"></ellipse><circle cx="462" cy="40" r="9" fill="#8ADB5A"></circle><circle cx="456" cy="50" r="9" fill="#8ADB5A"></circle><circle cx="444" cy="50" r="9" fill="#8ADB5A"></circle><circle cx="438" cy="40" r="9" fill="#8ADB5A"></circle><circle cx="444" cy="30" r="9" fill="#8ADB5A"></circle><circle cx="456" cy="30" r="9" fill="#8ADB5A"></circle><circle cx="450" cy="40" r="8" fill="#FFC52E"></circle><path d="M530 140 Q542 100 530 60" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="517" cy="108" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 517 108)"></ellipse><ellipse cx="543" cy="128" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 543 128)"></ellipse><circle cx="542" cy="60" r="9" fill="#FFC52E"></circle><circle cx="536" cy="70" r="9" fill="#FFC52E"></circle><circle cx="524" cy="70" r="9" fill="#FFC52E"></circle><circle cx="518" cy="60" r="9" fill="#FFC52E"></circle><circle cx="524" cy="50" r="9" fill="#FFC52E"></circle><circle cx="536" cy="50" r="9" fill="#FFC52E"></circle><circle cx="530" cy="60" r="8" fill="#FFC52E"></circle><path d="M610 140 Q622 85 610 30" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="597" cy="93" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 597 93)"></ellipse><ellipse cx="623" cy="113" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 623 113)"></ellipse><circle cx="622" cy="30" r="9" fill="#FF7AA8"></circle><circle cx="616" cy="40" r="9" fill="#FF7AA8"></circle><circle cx="604" cy="40" r="9" fill="#FF7AA8"></circle><circle cx="598" cy="30" r="9" fill="#FF7AA8"></circle><circle cx="604" cy="20" r="9" fill="#FF7AA8"></circle><circle cx="616" cy="20" r="9" fill="#FF7AA8"></circle><circle cx="610" cy="30" r="8" fill="#FFC52E"></circle><path d="M690 140 Q702 97 690 54" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="677" cy="105" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 677 105)"></ellipse><ellipse cx="703" cy="125" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 703 125)"></ellipse><circle cx="702" cy="54" r="9" fill="#5CC8F2"></circle><circle cx="696" cy="64" r="9" fill="#5CC8F2"></circle><circle cx="684" cy="64" r="9" fill="#5CC8F2"></circle><circle cx="678" cy="54" r="9" fill="#5CC8F2"></circle><circle cx="684" cy="44" r="9" fill="#5CC8F2"></circle><circle cx="696" cy="44" r="9" fill="#5CC8F2"></circle><circle cx="690" cy="54" r="8" fill="#FFC52E"></circle><path d="M770 140 Q782 88 770 36" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="757" cy="96" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 757 96)"></ellipse><ellipse cx="783" cy="116" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 783 116)"></ellipse><circle cx="782" cy="36" r="9" fill="#FF8F45"></circle><circle cx="776" cy="46" r="9" fill="#FF8F45"></circle><circle cx="764" cy="46" r="9" fill="#FF8F45"></circle><circle cx="758" cy="36" r="9" fill="#FF8F45"></circle><circle cx="764" cy="26" r="9" fill="#FF8F45"></circle><circle cx="776" cy="26" r="9" fill="#FF8F45"></circle><circle cx="770" cy="36" r="8" fill="#FFC52E"></circle><path d="M850 140 Q862 94 850 48" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="837" cy="102" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 837 102)"></ellipse><ellipse cx="863" cy="122" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 863 122)"></ellipse><circle cx="862" cy="48" r="9" fill="#B9A3FF"></circle><circle cx="856" cy="58" r="9" fill="#B9A3FF"></circle><circle cx="844" cy="58" r="9" fill="#B9A3FF"></circle><circle cx="838" cy="48" r="9" fill="#B9A3FF"></circle><circle cx="844" cy="38" r="9" fill="#B9A3FF"></circle><circle cx="856" cy="38" r="9" fill="#B9A3FF"></circle><circle cx="850" cy="48" r="8" fill="#FFC52E"></circle><path d="M930 140 Q942 84 930 28" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="917" cy="92" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 917 92)"></ellipse><ellipse cx="943" cy="112" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 943 112)"></ellipse><circle cx="942" cy="28" r="9" fill="#8ADB5A"></circle><circle cx="936" cy="38" r="9" fill="#8ADB5A"></circle><circle cx="924" cy="38" r="9" fill="#8ADB5A"></circle><circle cx="918" cy="28" r="9" fill="#8ADB5A"></circle><circle cx="924" cy="18" r="9" fill="#8ADB5A"></circle><circle cx="936" cy="18" r="9" fill="#8ADB5A"></circle><circle cx="930" cy="28" r="8" fill="#FFC52E"></circle><path d="M1010 140 Q1022 98 1010 56" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="997" cy="106" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 997 106)"></ellipse><ellipse cx="1023" cy="126" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1023 126)"></ellipse><circle cx="1022" cy="56" r="9" fill="#FFC52E"></circle><circle cx="1016" cy="66" r="9" fill="#FFC52E"></circle><circle cx="1004" cy="66" r="9" fill="#FFC52E"></circle><circle cx="998" cy="56" r="9" fill="#FFC52E"></circle><circle cx="1004" cy="46" r="9" fill="#FFC52E"></circle><circle cx="1016" cy="46" r="9" fill="#FFC52E"></circle><circle cx="1010" cy="56" r="8" fill="#FFC52E"></circle><path d="M1090 140 Q1102 89 1090 38" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1077" cy="97" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1077 97)"></ellipse><ellipse cx="1103" cy="117" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1103 117)"></ellipse><circle cx="1102" cy="38" r="9" fill="#FF7AA8"></circle><circle cx="1096" cy="48" r="9" fill="#FF7AA8"></circle><circle cx="1084" cy="48" r="9" fill="#FF7AA8"></circle><circle cx="1078" cy="38" r="9" fill="#FF7AA8"></circle><circle cx="1084" cy="28" r="9" fill="#FF7AA8"></circle><circle cx="1096" cy="28" r="9" fill="#FF7AA8"></circle><circle cx="1090" cy="38" r="8" fill="#FFC52E"></circle><path d="M1170 140 Q1182 95 1170 50" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1157" cy="103" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1157 103)"></ellipse><ellipse cx="1183" cy="123" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1183 123)"></ellipse><circle cx="1182" cy="50" r="9" fill="#5CC8F2"></circle><circle cx="1176" cy="60" r="9" fill="#5CC8F2"></circle><circle cx="1164" cy="60" r="9" fill="#5CC8F2"></circle><circle cx="1158" cy="50" r="9" fill="#5CC8F2"></circle><circle cx="1164" cy="40" r="9" fill="#5CC8F2"></circle><circle cx="1176" cy="40" r="9" fill="#5CC8F2"></circle><circle cx="1170" cy="50" r="8" fill="#FFC52E"></circle><path d="M1250 140 Q1262 92 1250 44" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1237" cy="100" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1237 100)"></ellipse><ellipse cx="1263" cy="120" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1263 120)"></ellipse><circle cx="1262" cy="44" r="9" fill="#FF8F45"></circle><circle cx="1256" cy="54" r="9" fill="#FF8F45"></circle><circle cx="1244" cy="54" r="9" fill="#FF8F45"></circle><circle cx="1238" cy="44" r="9" fill="#FF8F45"></circle><circle cx="1244" cy="34" r="9" fill="#FF8F45"></circle><circle cx="1256" cy="34" r="9" fill="#FF8F45"></circle><circle cx="1250" cy="44" r="8" fill="#FFC52E"></circle><path d="M1330 140 Q1342 83 1330 26" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1317" cy="91" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1317 91)"></ellipse><ellipse cx="1343" cy="111" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1343 111)"></ellipse><circle cx="1342" cy="26" r="9" fill="#B9A3FF"></circle><circle cx="1336" cy="36" r="9" fill="#B9A3FF"></circle><circle cx="1324" cy="36" r="9" fill="#B9A3FF"></circle><circle cx="1318" cy="26" r="9" fill="#B9A3FF"></circle><circle cx="1324" cy="16" r="9" fill="#B9A3FF"></circle><circle cx="1336" cy="16" r="9" fill="#B9A3FF"></circle><circle cx="1330" cy="26" r="8" fill="#FFC52E"></circle><path d="M1410 140 Q1422 99 1410 58" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1397" cy="107" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1397 107)"></ellipse><ellipse cx="1423" cy="127" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1423 127)"></ellipse><circle cx="1422" cy="58" r="9" fill="#8ADB5A"></circle><circle cx="1416" cy="68" r="9" fill="#8ADB5A"></circle><circle cx="1404" cy="68" r="9" fill="#8ADB5A"></circle><circle cx="1398" cy="58" r="9" fill="#8ADB5A"></circle><circle cx="1404" cy="48" r="9" fill="#8ADB5A"></circle><circle cx="1416" cy="48" r="9" fill="#8ADB5A"></circle><circle cx="1410" cy="58" r="8" fill="#FFC52E"></circle><path d="M1490 140 Q1502 87 1490 34" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1477" cy="95" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1477 95)"></ellipse><ellipse cx="1503" cy="115" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1503 115)"></ellipse><circle cx="1502" cy="34" r="9" fill="#FFC52E"></circle><circle cx="1496" cy="44" r="9" fill="#FFC52E"></circle><circle cx="1484" cy="44" r="9" fill="#FFC52E"></circle><circle cx="1478" cy="34" r="9" fill="#FFC52E"></circle><circle cx="1484" cy="24" r="9" fill="#FFC52E"></circle><circle cx="1496" cy="24" r="9" fill="#FFC52E"></circle><circle cx="1490" cy="34" r="8" fill="#FFC52E"></circle><path d="M1570 140 Q1582 101 1570 62" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round"></path><ellipse cx="1557" cy="109" rx="14" ry="6" fill="#8ADB5A" transform="rotate(-35 1557 109)"></ellipse><ellipse cx="1583" cy="129" rx="14" ry="6" fill="#8ADB5A" transform="rotate(35 1583 129)"></ellipse><circle cx="1582" cy="62" r="9" fill="#FF7AA8"></circle><circle cx="1576" cy="72" r="9" fill="#FF7AA8"></circle><circle cx="1564" cy="72" r="9" fill="#FF7AA8"></circle><circle cx="1558" cy="62" r="9" fill="#FF7AA8"></circle><circle cx="1564" cy="52" r="9" fill="#FF7AA8"></circle><circle cx="1576" cy="52" r="9" fill="#FF7AA8"></circle><circle cx="1570" cy="62" r="8" fill="#FFC52E"></circle></svg></footer>
 <div class="vz-ov {{ bk.ovCls }}" id="posjeta">
 <div class="vz-sc" onClick="{{ bk.close }}"></div>
-<div class="vz vz-dlg" role="dialog" aria-modal="true" aria-labelledby="vz-h" style="top: {{ bk.top }}">
+<div class="vz vz-dlg" data-lenis-prevent="" role="dialog" aria-modal="true" aria-labelledby="vz-h" style="top: {{ bk.top }}">
 <button type="button" class="vz-x" aria-label="Zatvori" onClick="{{ bk.close }}"><x-import component-from-global-scope="Vrtic.Icon" name="close" size="24"></x-import></button>
-<h2 class="vz-h" id="vz-h">Dogovorite posjet</h2>
+<h2 class="vz-h" id="vz-h">Zakažite posjetu</h2>
 <p class="vz-l">Izaberite termin, a mi vas nazovemo i potvrdimo ga.</p>
 <sc-if value="{{ bk.open }}" hint-placeholder-val="{{ false }}">
 <form class="fm" onSubmit="{{ bk.submit }}" novalidate="">
+<fieldset class="fs">
+<legend>Zašto dolazite?</legend>
+<div class="kinds">
+<button type="button" class="kind" aria-pressed="{{ bk.kUpis }}" onClick="{{ bk.pickUpis }}"><span class="kind-ic"><x-import component-from-global-scope="Vrtic.Icon" name="users" size="24"></x-import></span><span class="kind-t">Upis djeteta</span><span class="kind-d">Dolazite s djetetom i gledate grupu</span></button>
+<button type="button" class="kind" aria-pressed="{{ bk.kInfo }}" onClick="{{ bk.pickInfo }}"><span class="kind-ic"><x-import component-from-global-scope="Vrtic.Icon" name="chat" size="24"></x-import></span><span class="kind-t">Informativni razgovor</span><span class="kind-d">Samo se raspitujete, dijete ne mora doći</span></button>
+</div>
+</fieldset>
+<fieldset class="fs">
+<legend>U koji vrtić dolazite?</legend>
+<div class="chips chips--v"><sc-for list="{{ bk.sites }}" as="s" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{ s.pressed }}" aria-label="{{ s.long }}" onClick="{{ s.pick }}"><span>{{ s.label }}</span><span class="chip-d">{{ s.area }}</span></button></sc-for></div>
+<sc-if value="{{ bk.siteErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite vrtić.</span></sc-if>
+</fieldset>
+<fieldset class="fs">
+<legend>Dan posjete <span class="note">(radnim danom, 15 dana unaprijed)</span></legend>
+<div class="chips chips--d"><sc-for list="{{ bk.days }}" as="d" hint-placeholder-count="11"><button type="button" class="chip" aria-pressed="{{ d.pressed }}" aria-label="{{ d.long }}" onClick="{{ d.pick }}"><span class="chip-d">{{ d.short }}</span><span>{{ d.date }}</span></button></sc-for></div>
+<sc-if value="{{ bk.dayErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite dan posjete.</span></sc-if>
+</fieldset>
+<fieldset class="fs">
+<legend>Vrijeme <span class="note">(vrtić radi 07:00–18:00)</span></legend>
+<div class="chips chips--t"><sc-for list="{{ bk.times }}" as="t" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<sc-if value="{{ bk.timeErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite vrijeme posjete.</span></sc-if>
+</fieldset>
+<hr class="vz-sep">
 <div class="{{ bk.nameCls }}">
 <label class="vr-field__label" for="vz-ime">Vaše ime i prezime</label>
-<input class="vr-field__ctl" id="vz-ime" name="ime" type="text" autocomplete="name" placeholder="Ana Horvat" value="{{ bk.name }}" onChange="{{ bk.onName }}" aria-invalid="{{ bk.nameInv }}">
+<input class="vr-field__ctl" id="vz-ime" name="ime" type="text" autocomplete="name" placeholder="Amina Hodžić" value="{{ bk.name }}" onChange="{{ bk.onName }}" aria-invalid="{{ bk.nameInv }}">
 <sc-if value="{{ bk.nameErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Upišite ime i prezime.</span></sc-if>
 </div>
 <div class="fm-row"><div class="{{ bk.phoneCls }}">
 <label class="vr-field__label" for="vz-tel">Telefon</label>
-<input class="vr-field__ctl" id="vz-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="091 234 5678" value="{{ bk.phone }}" onChange="{{ bk.onPhone }}" aria-invalid="{{ bk.phoneInv }}">
-<sc-if value="{{ bk.phoneErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Upišite broj telefona, barem 8 znamenki.</span></sc-if>
+<input class="vr-field__ctl" id="vz-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="061 234 567" value="{{ bk.phone }}" onChange="{{ bk.onPhone }}" aria-invalid="{{ bk.phoneInv }}">
+<sc-if value="{{ bk.phoneErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Upišite broj telefona, barem 8 cifara.</span></sc-if>
 </div><div class="{{ bk.mailCls }}">
 <label class="vr-field__label" for="vz-mail">E-mail</label>
-<input class="vr-field__ctl" id="vz-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ana@mail.com" value="{{ bk.mail }}" onChange="{{ bk.onMail }}" aria-invalid="{{ bk.mailInv }}">
-<sc-if value="{{ bk.mailErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Upišite ispravnu e-mail adresu, npr. ana@mail.com.</span></sc-if>
+<input class="vr-field__ctl" id="vz-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="amina@mail.com" value="{{ bk.mail }}" onChange="{{ bk.onMail }}" aria-invalid="{{ bk.mailInv }}">
+<sc-if value="{{ bk.mailErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Upišite ispravnu e-mail adresu, npr. amina@mail.com.</span></sc-if>
 </div></div>
+<sc-if value="{{ bk.needKid }}" hint-placeholder-val="{{ true }}">
 <div class="{{ bk.kidCls }}">
 <label class="vr-field__label" for="vz-dijete">Ime djeteta</label>
-<input class="vr-field__ctl" id="vz-dijete" name="dijete" type="text" autocomplete="off" placeholder="Luka" value="{{ bk.kid }}" onChange="{{ bk.onKid }}" aria-invalid="{{ bk.kidInv }}">
+<input class="vr-field__ctl" id="vz-dijete" name="dijete" type="text" autocomplete="off" placeholder="Hana" value="{{ bk.kid }}" onChange="{{ bk.onKid }}" aria-invalid="{{ bk.kidInv }}">
 <sc-if value="{{ bk.kidErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Upišite ime djeteta.</span></sc-if>
 </div>
 <fieldset class="fs">
-<legend>Dob djeteta <span class="note">(godina)</span></legend>
-<div class="chips chips--a"><sc-for list="{{ bk.ages }}" as="g" hint-placeholder-count="5"><button type="button" class="chip" aria-pressed="{{ g.pressed }}" aria-label="{{ g.label }}" onClick="{{ g.pick }}">{{ g.n }}</button></sc-for></div>
-<sc-if value="{{ bk.ageErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite dob djeteta.</span></sc-if>
+<legend>Uzrast djeteta</legend>
+<div class="chips chips--a"><sc-for list="{{ bk.ages }}" as="g" hint-placeholder-count="6"><button type="button" class="chip" aria-pressed="{{ g.pressed }}" aria-label="{{ g.long }}" onClick="{{ g.pick }}">{{ g.label }}</button></sc-for></div>
+<sc-if value="{{ bk.ageErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite uzrast djeteta.</span></sc-if>
 </fieldset>
-<fieldset class="fs">
-<legend>Dan posjete <span class="note">(radnim danom)</span></legend>
-<div class="chips chips--d"><sc-for list="{{ bk.days }}" as="d" hint-placeholder-count="5"><button type="button" class="chip" aria-pressed="{{ d.pressed }}" aria-label="{{ d.long }}" onClick="{{ d.pick }}"><span class="chip-d">{{ d.short }}</span><span>{{ d.date }}</span></button></sc-for></div>
-<sc-if value="{{ bk.dayErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite dan posjete.</span></sc-if>
-</fieldset>
-<fieldset class="fs">
-<legend>Vrijeme <span class="note">(vrtić radi 07:30–16:30)</span></legend>
-<div class="chips chips--t"><sc-for list="{{ bk.times }}" as="t" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
-<sc-if value="{{ bk.timeErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Izaberite vrijeme posjete.</span></sc-if>
-</fieldset>
+</sc-if>
 <div class="vr-field">
-<label class="vr-field__label" for="vz-nap">Napomena <span class="note">(nije obavezno)</span></label>
-<textarea class="vr-field__ctl vz-ta" id="vz-nap" name="napomena" rows="3" placeholder="Npr. dijete je sramežljivo, ili imamo pitanje o upisu." value="{{ bk.note }}" onChange="{{ bk.onNote }}"></textarea>
+<label class="vr-field__label" for="vz-nap">Pitanje za nas <span class="note">(nije obavezno)</span></label>
+<textarea class="vr-field__ctl vz-ta" id="vz-nap" name="napomena" rows="3" placeholder="Npr. ima li slobodnih mjesta u jaslicama, ili kako izgleda prilagodba." value="{{ bk.note }}" onChange="{{ bk.onNote }}"></textarea>
 </div>
 <div class="{{ bk.consentCls }}">
 <label class="cb" for="vz-cb"><input type="checkbox" id="vz-cb" name="pristanak" checked="{{ bk.consent }}" onChange="{{ bk.onConsent }}" aria-invalid="{{ bk.consentInv }}"><span>Slažem se da me vrtić nazove radi potvrde termina.</span></label>
 <sc-if value="{{ bk.consentErr }}" hint-placeholder-val="{{ false }}"><span class="vr-field__err" role="alert">Potvrdite da vas smijemo nazvati.</span></sc-if>
 </div>
 <sc-if value="{{ bk.summaryErr }}" hint-placeholder-val="{{ false }}"><p class="vz-sum" role="alert">Neka polja nisu dobro popunjena. Provjerite ona označena crvenom bojom.</p></sc-if>
-<button type="submit" class="vr-btn vr-btn--primary vr-btn--lg">Zakažite posjet</button>
-<p class="note vz-pn">Ne šaljemo ništa dok ne kliknete gumb. Podatke koristimo samo za dogovor posjeta.</p>
+<button type="submit" class="vr-btn vr-btn--primary vr-btn--lg">{{ bk.cta }}</button>
+<p class="note vz-pn">Ne šaljemo ništa dok ne kliknete dugme. Podatke koristimo samo za dogovor posjete.</p>
 </form>
 </sc-if>
 <sc-if value="{{ bk.sent }}" hint-placeholder-val="{{ false }}">
@@ -782,15 +1228,14 @@ html.lenis,html.lenis body{height:auto}
 <h3 class="h3 vz-th">{{ bk.thanks }}</h3>
 <p class="ok-t">{{ bk.when }}</p>
 <p class="note">{{ bk.sub }}</p>
-<button type="button" class="vr-btn vr-btn--outline vr-btn--lg" onClick="{{ bk.reset }}">Dogovorite novi termin</button>
+<button type="button" class="vr-btn vr-btn--outline vr-btn--lg" onClick="{{ bk.reset }}">Zakažite novi termin</button>
 </div>
-
 </sc-if>
 </div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":8170}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":11688}}'>
 
 
 class Component extends DCLogic {
@@ -823,15 +1268,255 @@ class Component extends DCLogic {
     };
     document.addEventListener('click', this._click);
     this.initMotion();
+    this.initFood();
+    this.initLocs();
+    this.initNotice('combo');
+    this.initNm('scroll');
     document.addEventListener('keydown', this._key);
   }
   componentWillUnmount() {
     document.removeEventListener('click', this._click);
     document.removeEventListener('keydown', this._key);
+    document.documentElement.classList.remove('vz-lock');
+    if (this._fd) { this._fd.call(this); this._fd = null; }
+    if (this._lc) { this._lc.call(this); this._lc = null; }
+    if (this._nm) { this._nm.call(this); this._nm = null; }
+    if (this._nt) { this._nt.call(this); this._nt = null; }
     if (this.lenis) { this.lenis.destroy(); this.lenis = null; }
     if (window.gsap && this._tick) window.gsap.ticker.remove(this._tick);
+    if (window.gsap && this._mq) window.gsap.ticker.remove(this._mq);
+    if (this._arm && this._armEv) this._armEv.forEach((n) => window.removeEventListener(n, this._arm));
     if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach((t) => t.kill());
     if (this._bar2 && this._bar2.parentNode) this._bar2.parentNode.removeChild(this._bar2);
+  }
+
+  initFood() {
+    var d = document, w = window;
+    if (!d.querySelector('.fl')) return;
+    var $ = function (s) { return d.querySelector(s); };
+    var $$ = function (s) { return [].slice.call(d.querySelectorAll('.fl ' + s)); };
+    var reduce = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var wants = !reduce, cur = 0, DUR = 4500, timer = null, ro = null;
+    var sync = function () {
+      var root = $('.fl'), b = $('.fl-play');
+      if (root) root.classList.toggle('is-on-play', wants);
+      if (b) b.setAttribute('aria-label', wants ? 'Zaustavite listanje slika' : 'Pokrenite listanje slika');
+    };
+    var show = function (i) {
+      var im = $$('.fl-img');
+      if (!im.length) return;
+      cur = (i + im.length) % im.length;
+      im.forEach(function (el, k) {
+        var on = k === cur;
+        el.classList.toggle('is-on', on);
+        el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+    };
+    var loop = function () {
+      timer = setTimeout(function () {
+        var root = $('.fl');
+        if (root && wants) {
+          var r = root.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < (w.innerHeight || 900)) show(cur + 1);
+        }
+        loop();
+      }, DUR);
+    };
+    var eq = function () {
+      var m = $$('.fl-ml'), mx = 0;
+      m.forEach(function (x) { x.style.minHeight = '0'; });
+      m.forEach(function (x) { mx = Math.max(mx, x.offsetHeight); });
+      m.forEach(function (x) { x.style.minHeight = mx + 'px'; });
+    };
+    this._fdClick = function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.fl-play')) { wants = !wants; sync(); return; }
+      var h = t.closest('.fl-dh');
+      if (!h) return;
+      var li = h.closest('.fl-day'), was = li.classList.contains('is-open');
+      $$('.fl-day').forEach(function (dy) {
+        dy.classList.remove('is-open');
+        var b = dy.querySelector('.fl-dh');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!was) { li.classList.add('is-open'); h.setAttribute('aria-expanded', 'true'); }
+    };
+    d.addEventListener('click', this._fdClick);
+    this._fdRes = function () { eq(); };
+    w.addEventListener('resize', this._fdRes);
+    eq();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(eq);
+    if (w.ResizeObserver) {
+      var root = $('.fl'), lw = 0;
+      ro = new ResizeObserver(function (es) {
+        var nw = Math.round(es[0].contentRect.width);
+        if (nw !== lw) { lw = nw; eq(); }
+      });
+      ro.observe(root);
+    }
+    sync();
+    loop();
+    this._fd = function () {
+      clearTimeout(timer);
+      d.removeEventListener('click', this._fdClick);
+      w.removeEventListener('resize', this._fdRes);
+      if (ro) ro.disconnect();
+    };
+  }
+
+  initLocs() {
+    var d = document;
+    var pick = function (t) {
+      var tabs = [].slice.call(d.querySelectorAll('.lcc-tab')), i = tabs.indexOf(t);
+      if (i < 0) return;
+      tabs.forEach(function (b, k) {
+        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        b.setAttribute('tabindex', k === i ? '0' : '-1');
+      });
+      var a = d.getElementById('lcc-addr'); if (a) a.textContent = t.getAttribute('data-addr');
+      var c = d.getElementById('lcc-cta'); if (c) c.setAttribute('href', t.getAttribute('data-href'));
+      var b2 = d.getElementById('lcc-body'); if (b2) b2.setAttribute('aria-labelledby', t.id);
+      [].slice.call(d.querySelectorAll('.lcm-img')).forEach(function (im, k) {
+        im.classList.toggle('is-on', k === i);
+        im.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      });
+      var p = d.querySelector('.mapp');
+      if (p) { p.style.left = t.getAttribute('data-px') + '%'; p.style.top = t.getAttribute('data-py') + '%'; }
+    };
+    this._lcClick = function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.lcc-tab') : null;
+      if (t) pick(t);
+    };
+    this._lcKey = function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.lcc-tab') : null;
+      if (!t) return;
+      var all = [].slice.call(d.querySelectorAll('.lcc-tab')), i = all.indexOf(t), n = -1;
+      if (e.key === 'ArrowRight') n = (i + 1) % all.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + all.length) % all.length;
+      if (n < 0) return;
+      e.preventDefault(); all[n].focus(); pick(all[n]);
+    };
+    d.addEventListener('click', this._lcClick);
+    d.addEventListener('keydown', this._lcKey);
+    this._lc = function () {
+      d.removeEventListener('click', this._lcClick);
+      d.removeEventListener('keydown', this._lcKey);
+    };
+  }
+
+
+
+  initNotice(mode) {
+    mode = mode || 'bell';
+    const dlg = document.getElementById('nt-dlg');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const pg = document.querySelector('.pg');
+    const ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0112 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"></path><path d="M10 19a2 2 0 004 0"></path></svg>';
+    const mk = (cls) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nt-open ' + cls;
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-label', 'Obavijest za roditelje: Novogodišnja smicalica');
+      b.innerHTML = ICON + '<span class="nt-lb">Obavijest</span><span class="nt-dot" aria-hidden="true"></span>';
+      return b;
+    };
+    let tries = 0, raf = 0, placed = false, timer = 0, ro = null;
+    const place = () => {
+      if (placed) return true;
+      const bar = document.querySelector('.vr-hd__bar');
+      const tg = bar && bar.querySelector('.vr-hd__toggle');
+      const nav = bar && bar.querySelector('.vr-hd__nav');
+      if (!tg || !nav) return false;
+      tg.insertAdjacentElement('beforebegin', mk('nt-ph'));
+      const cta = nav.querySelector('.vr-btn');
+      const d = mk('nt-dk');
+      if (cta) nav.insertBefore(d, cta); else nav.appendChild(d);
+      placed = true;
+      return true;
+    };
+    if (mode === 'bell' || mode === 'combo') {
+      const poll = () => { if (place() || ++tries > 180) return; raf = requestAnimationFrame(poll); };
+      poll();
+    }
+    const banner = document.querySelector('.nb');
+    const setH = () => { if (pg) pg.style.setProperty('--nbh', ((banner && banner.isConnected) ? banner.offsetHeight : 0) + 'px'); };
+    if (banner) {
+      setH();
+      if (window.ResizeObserver) { ro = new ResizeObserver(setH); ro.observe(banner); }
+    }
+    const pop = document.getElementById('np');
+    let popShown = false, popDone = false;
+    const hidePop = () => { popDone = true; try { if (pop && pop.matches(':popover-open')) pop.hidePopover(); } catch (_) {} };
+    const openIt = () => { if (!dlg.open) { hidePop(); dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } };
+    const onScroll = () => {
+      if (!pop || popShown || popDone || dlg.open || typeof pop.showPopover !== 'function') return;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (y > window.innerHeight * 0.8) { popShown = true; try { pop.showPopover(); } catch (_) {} }
+    };
+    if (pop) window.addEventListener('scroll', onScroll, { passive: true });
+    if (mode === 'auto') timer = setTimeout(openIt, 1200);
+    const onClick = (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.nt-open, .nt-go, .np-go')) { e.preventDefault(); openIt(); return; }
+      if (t.closest('[data-np-close]')) { hidePop(); return; }
+      if (banner && t.closest('[data-nb-close]')) { banner.remove(); setH(); return; }
+      if (dlg.open && (t === dlg || t.closest('[data-nt-close]'))) dlg.close();
+    };
+    const onClose = () => { if (this.lenis) this.lenis.start(); };
+    document.addEventListener('click', onClick);
+    dlg.addEventListener('close', onClose);
+    this._nt = () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      if (ro) ro.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('click', onClick);
+      dlg.removeEventListener('close', onClose);
+      document.querySelectorAll('.nt-open').forEach((b) => b.remove());
+    };
+  }
+
+  initNm(mode) {
+    const dlg = document.getElementById('nm');
+    const paper = document.getElementById('nt-dlg');
+    if (!dlg) return;
+    let done = false;
+    const lenisOn = () => { if (this.lenis && !(paper && paper.open)) this.lenis.start(); };
+    const open = () => {
+      if (done || dlg.open || (paper && paper.open) || typeof dlg.showModal !== 'function') return;
+      done = true;
+      try { dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } catch (_) {}
+    };
+    const close = () => { if (dlg.open) dlg.close(); };
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (y > window.innerHeight * 0.8) open();
+    };
+    const onClick = (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.nm-go')) {
+        e.preventDefault(); close();
+        if (paper && !paper.open) { try { paper.showModal(); paper.scrollTop = 0; paper.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } catch (_) {} }
+        return;
+      }
+      if (t.closest('[data-nm-close]') || t === dlg) close();
+    };
+    const onClose = () => lenisOn();
+    document.addEventListener('click', onClick);
+    dlg.addEventListener('close', onClose);
+    let tm = 0;
+    if (mode === 'scroll') window.addEventListener('scroll', onScroll, { passive: true });
+    else tm = setTimeout(open, 300);
+    this._nm = () => {
+      clearTimeout(tm);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('click', onClick);
+      dlg.removeEventListener('close', onClose);
+    };
   }
 
   loadScript(src) {
@@ -847,6 +1532,10 @@ class Component extends DCLogic {
     this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (this._reduce || this._motion) return;
     this._motion = true;
+    const h1 = document.querySelector('.hro-copy .h1');
+    this._h1 = h1;
+    this._h1w = this.splitMask(h1);
+    if (this._h1w.length) { h1.classList.add('mk-pre'); setTimeout(() => { if (h1.classList.contains('mk-pre')) h1.classList.remove('mk-pre'); }, 4000); }
     const libs = [['gsap', '/_blob/3c52db446270b73e022ad874fc84fe5a'], ['ScrollTrigger', '/_blob/ea2510408e3cdb9b8a3ccae07c33203b'], ['Lenis', '/_blob/dc4123e42255fe3dcf1fdd0d6641dd00']];
     const next = (i) => {
       if (i >= libs.length) return Promise.resolve();
@@ -857,81 +1546,157 @@ class Component extends DCLogic {
       if (window.gsap && window.ScrollTrigger) this.runMotion();
     });
   }
+  splitMask(h) {
+    if (!h || h.getAttribute('data-mk')) return [];
+    const label = (h.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!label) return [];
+    const doc = document, out = [], nodes = [];
+    const walker = doc.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach((t) => {
+      if (!t.nodeValue.trim()) return;
+      const frag = doc.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach((p) => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { frag.appendChild(doc.createTextNode(p)); return; }
+        const w = doc.createElement('span');
+        w.className = 'mk-w';
+        w.setAttribute('aria-hidden', 'true');
+        const i = doc.createElement('span');
+        i.className = 'mk-i';
+        i.textContent = p;
+        w.appendChild(i);
+        frag.appendChild(w);
+        out.push(i);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    h.setAttribute('aria-label', label);
+    h.setAttribute('data-mk', '1');
+    return out;
+  }
   runMotion() {
     const gsap = window.gsap;
     const ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
     const q = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
-    const real = window.innerHeight < Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - 8;
     const done = (els) => () => els.forEach((e) => { e.style.transition = ''; e.style.transform = ''; e.style.opacity = ''; });
     const lift = (els, o) => {
       els.forEach((e) => { e.style.transition = 'none'; });
       return gsap.fromTo(els, { y: o.y, opacity: 0, scale: o.scale || 1 }, { y: 0, opacity: 1, scale: 1, duration: o.d || 0.8, ease: 'power3.out', stagger: o.s || 0, delay: o.delay || 0, overwrite: true, onComplete: done(els) });
     };
 
-    // hero: ulaz pri učitavanju
-    const hero = [].concat(q('.hro-eb'), q('.hro-copy .h1'), q('.hro-copy .lead'), q('.hro-copy .btns > *'));
+    // 1) Pri učitavanju: samo hero (uvijek u vidnom polju). Ništa drugo se ne skriva unaprijed.
+    const hero = [].concat(q('.hro-eb'), this._h1w && this._h1w.length ? [] : q('.hro-copy .h1'), q('.hro-copy .lead'), q('.hro-copy .btns > *'));
     if (hero.length) lift(hero, { y: 28, s: 0.09, delay: 0.1 });
+    if (this._h1w && this._h1w.length) {
+      gsap.set(this._h1w, { yPercent: 110 });
+      this._h1.classList.remove('mk-pre');
+      gsap.to(this._h1w, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.07, delay: 0.1, clearProps: 'transform' });
+    }
     const media = q('.hro-media img');
-    if (media.length) gsap.fromTo(media, { scale: real ? 1.2 : 1.08 }, real ? { scale: 1.12, duration: 1.6, ease: 'power2.out' } : { scale: 1, duration: 1.6, ease: 'power2.out', clearProps: 'transform' });
+    const mediaIn = media.length ? gsap.fromTo(media, { scale: 1.08 }, { scale: 1, duration: 1.6, ease: 'power2.out', clearProps: 'transform' }) : null;
     const bar = q('.vr-hd__bar');
     if (bar.length) gsap.fromTo(bar, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.1, clearProps: 'transform,opacity' });
 
-    // sekcije: ulaz pri skrolu
-    const hiddenEls = [];
-    const groups = [
-      ['.head, .aj-head, .bd-head, .tt-copy, .bd-year, .contact, .f3-in', { y: 32 }],
-      ['.bd-chips li', { y: 16, scale: 0.85, s: 0.05 }],
-      ['.ug-c, .aj-c, .bd-c, .z3-i', { y: 36, s: 0.09 }],
-      ['.tt-ph, .bd-ph, .z3-ph, .contact-media, .aj-phs, .ug-cta, .aj-cta, .bd-cta, .z3-cta', { y: 32, scale: 0.97 }]
-    ];
-    groups.forEach((g) => {
-      const els = q(g[0]);
-      if (!els.length) return;
-      els.forEach((e) => { e.style.transition = 'none'; });
-      gsap.set(els, { opacity: 0, y: g[1].y, scale: g[1].scale || 1 });
-      hiddenEls.push.apply(hiddenEls, els);
-      ST.batch(els, { start: real ? 'top 90%' : 'top bottom', once: true, onEnter: (b) => lift(b, g[1]) });
-    });
-    window.addEventListener('load', () => ST.refresh());
-    // rezerva: sve što je već u vidnom polju, a još je skriveno, otkrij (npr. podnožje u visokom okviru)
-    setTimeout(() => {
-      const stuck = hiddenEls.filter((e) => parseFloat(getComputedStyle(e).opacity) < 0.05 && e.getBoundingClientRect().top < window.innerHeight);
-      if (stuck.length) lift(stuck, { y: 24 });
-    }, 3000);
+    // 2) Sve vezano uz skrol se uključuje tek kad se stranica stvarno skrola (kotačić, dodir, tipke).
+    //    U visokom okviru bez skrola (canvas) ništa se ne skriva, pa nikad ne ostane prazan dio.
+    const EV = ['wheel', 'touchmove', 'scroll', 'keydown'];
+    const arm = () => {
+      if (this._armed) return;
+      const H = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      if (window.innerHeight >= H - 8) return;
+      this._armed = true;
+      EV.forEach((n) => window.removeEventListener(n, this._arm));
+      const below = (e) => e.getBoundingClientRect().top > window.innerHeight * 0.92;
 
-    // Lenis: samo kad se stranica stvarno skrola (ne u visokom iframeu na canvasu)
-    const H = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    if (window.Lenis && real) {
-      this.lenis = new window.Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-      this.lenis.on('scroll', ST.update);
-      this._tick = (time) => this.lenis.raf(time * 1000);
-      gsap.ticker.add(this._tick);
-      gsap.ticker.lagSmoothing(0);
-    }
+      // mekani skrol
+      if (window.Lenis) {
+        this.lenis = new window.Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        this.lenis.on('scroll', ST.update);
+        this._tick = (time) => this.lenis.raf(time * 1000);
+        gsap.ticker.add(this._tick);
+        gsap.ticker.lagSmoothing(0);
+      }
 
-    // crta ispod naslova se "ucrta" kad dođe u vidno polje
-    q('.bd-bar').forEach((b) => {
-      gsap.fromTo(b, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.9, ease: 'power3.out', delay: 0.25, scrollTrigger: { trigger: b, start: 'top 92%', once: true } });
-    });
+      // Osmo: naslovi se otkrivaju riječ po riječ iz maske
+      q('h2').filter((h) => !h.closest('dialog') && below(h)).forEach((h) => {
+        const words = this.splitMask(h);
+        if (!words.length) return;
+        gsap.set(words, { yPercent: 110 });
+        ST.create({ trigger: h, start: 'top 90%', once: true, onEnter: () => gsap.to(words, { yPercent: 0, duration: 0.9, ease: 'power4.out', stagger: 0.06, clearProps: 'transform' }) });
+      });
 
-    // efekti vezani uz skrol rade samo kad se stranica stvarno skrola
-    if (real) {
-      // hero: slika se sporije pomiče od stranice, tekst odlazi gore i blijedi
+      // Osmo: marquee ide u smjeru skrola i ubrzava s brzinom skrola
+      const tracks = q('.rv-track, .tm-track');
+      if (tracks.length && this.lenis) {
+        let vel = 0, rate = 1, last = 1;
+        const vis = new Set();
+        if (window.IntersectionObserver) {
+          const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }));
+          tracks.forEach((t) => io.observe(t));
+        } else tracks.forEach((t) => vis.add(t));
+        this.lenis.on('scroll', (e) => { vel = Math.abs(e.velocity || 0); });
+        this._mq = () => {
+          vel *= 0.92;
+          rate += (1 + Math.min(vel * 0.5, 4) - rate) * 0.07;
+          if (!vis.size || Math.abs(rate - last) < 0.003) return;
+          last = rate;
+          vis.forEach((t) => t.getAnimations().forEach((a) => { a.playbackRate = rate; }));
+        };
+        gsap.ticker.add(this._mq);
+      }
+
+      // Osmo: dugmad se lagano povlače prema kursoru (samo miš)
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        q('.vr-btn').filter((b) => !b.closest('dialog, .vr-hd, form')).forEach((b) => {
+          gsap.set(b, { '--mx': '0px', '--my': '0px' });
+          const cl = (v, m) => Math.max(-m, Math.min(m, v));
+          b.addEventListener('pointermove', (e) => {
+            const r = b.getBoundingClientRect();
+            gsap.to(b, { '--mx': cl((e.clientX - r.left - r.width / 2) * 0.14, 8).toFixed(1) + 'px', '--my': cl((e.clientY - r.top - r.height / 2) * 0.2, 6).toFixed(1) + 'px', duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+          });
+          b.addEventListener('pointerleave', () => gsap.to(b, { '--mx': '0px', '--my': '0px', duration: 0.6, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' }));
+        });
+      }
+
+      // ulaz sekcija: skriva se samo ono što je ispod vidnog polja
+      const groups = [
+        ['.head, .aj-head, .bd-head, .tt-copy, .bd-year, .contact, .f3-in', { y: 14 }],
+        ['.bd-chips li', { y: 16, scale: 0.85, s: 0.05 }],
+        ['.ug-c, .aj-c, .bd-c, .z3-i', { y: 36, s: 0.09 }],
+        ['.tt-ph, .bd-ph, .z3-ph, .contact-media, .aj-phs, .ug-cta, .aj-cta, .bd-cta, .z3-cta', { y: 32, scale: 0.97 }]
+      ];
+      groups.forEach((g) => {
+        const els = q(g[0]).filter(below);
+        if (!els.length) return;
+        els.forEach((e) => { e.style.transition = 'none'; });
+        gsap.set(els, { opacity: 0, y: g[1].y, scale: g[1].scale || 1 });
+        ST.batch(els, { start: 'top 92%', once: true, onEnter: (b) => lift(b, g[1]) });
+      });
+
+      // žuta crta ispod naslova se "ucrta"
+      q('.bd-bar').filter(below).forEach((b) => {
+        gsap.fromTo(b, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.9, ease: 'power3.out', delay: 0.25, scrollTrigger: { trigger: b, start: 'top 92%', once: true } });
+      });
+
+      // hero: slika lagano raste i sporije se pomiče, tekst odlazi gore i blijedi
       const himg = q('.hro-media img');
-      if (himg.length) gsap.to(himg, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.hro', start: 'top top', end: 'bottom top', scrub: true } });
+      const heroPar = () => gsap.fromTo(himg, { scale: 1, yPercent: 0 }, { scale: 1.12, yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.hro', start: 'top top', end: 'bottom top', scrub: true } });
+      if (himg.length) { if (mediaIn && mediaIn.isActive()) mediaIn.eventCallback('onComplete', heroPar); else heroPar(); }
       const hcopy = q('.hro-copy');
       if (hcopy.length) gsap.to(hcopy, { y: -56, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hro', start: '30% top', end: 'bottom top', scrub: true } });
 
-      // fotografije: lagani paralaks unutar okvira
+      // fotografije: lagani paralaks unutar okvira (samo one koje tek dolaze)
       q('.frame img, .bd-ph img, .ug-ph img, .z3-big img, .z3-sm img').forEach((im) => {
         const p = im.parentElement;
-        if (!p || getComputedStyle(p).overflow !== 'hidden') return;
+        if (!p || getComputedStyle(p).overflow !== 'hidden' || !below(p)) return;
         gsap.fromTo(im, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
 
       // sunce i avion lebde dok se sekcija skrola
-      q('.aj-sun, .aj-plane').forEach((e, i) => {
+      q('.aj-sun, .aj-plane').forEach((e) => {
         if (!e.offsetParent) return;
         gsap.fromTo(e, { y: 48 }, { y: -48, ease: 'none', scrollTrigger: { trigger: '.aj', start: 'top bottom', end: 'bottom top', scrub: true } });
       });
@@ -945,7 +1710,11 @@ class Component extends DCLogic {
         this._bar2 = bar2;
         gsap.to(bar2, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
       } catch (e) {}
-    }
+      ST.refresh();
+    };
+    this._arm = arm;
+    this._armEv = EV;
+    EV.forEach((n) => window.addEventListener(n, arm, { passive: true }));
   }
   componentDidUpdate() {
     const s = this.state || {};
@@ -963,6 +1732,17 @@ class Component extends DCLogic {
       }
     }
     if (!s.bkOpenDlg) this._wasOpen = false;
+    {
+      const want = !!s.bkOpenDlg;
+      if (want !== !!this._vzLock) {
+        this._vzLock = want;
+        document.documentElement.classList.toggle('vz-lock', want);
+        if (this.lenis) {
+          if (want) this.lenis.stop();
+          else if (!document.querySelector('dialog[open]')) this.lenis.start();
+        }
+      }
+    }
     if (s.bkSent && !this._wasSent) {
       this._wasSent = true;
       if (ok) {
@@ -998,28 +1778,47 @@ class Component extends DCLogic {
     const cls = (bad) => (bad ? 'vr-field has-error' : 'vr-field');
     const inv = (bad) => (bad ? 'true' : 'false');
 
-    // sljedećih 5 radnih dana (pon–pet), od sutra
+    // radni dani u sljedećih 15 dana, od sutra
     const LONG = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
     const ACC = ['nedjelju', 'ponedjeljak', 'utorak', 'srijedu', 'četvrtak', 'petak', 'subotu'];
     const SHORT = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
     const dayList = [];
     const d0 = new Date();
     d0.setHours(12, 0, 0, 0);
-    while (dayList.length < 5) {
+    const last = new Date(d0.getTime());
+    last.setDate(last.getDate() + 15);
+    while (true) {
       d0.setDate(d0.getDate() + 1);
+      if (d0.getTime() > last.getTime()) break;
       const w = d0.getDay();
       if (w > 0 && w < 6) {
         const date = d0.getDate() + '.' + (d0.getMonth() + 1) + '.';
         dayList.push({ key: d0.getFullYear() + '-' + (d0.getMonth() + 1) + '-' + d0.getDate(), short: SHORT[w], date: date, long: LONG[w] + ', ' + date, acc: ACC[w] + ', ' + date });
       }
     }
-    const timeList = ['09:00', '11:00', '15:00'];
+    const timeList = ['09:00', '11:00', '15:00', '16:30'];
+    const siteList = [
+      { key: 'bonum', label: 'Bonum', area: 'Ciglane', long: 'Vrtić Bonum, Alipašina 22a, Ciglane' },
+      { key: 'blago', label: 'Skriveno Blago', area: 'Stup', long: 'Vrtić Skriveno Blago, Ismeta Alajbegovića Šerbe 51, Stup' },
+      { key: 'vrtuljak', label: 'Vrtuljak', area: 'Novi Grad', long: 'Vrtić Vrtuljak, Semira Frašte bb, Novi Grad' }
+    ];
+    const ageList = [
+      { key: '0', label: 'do 1 g.', long: 'do godinu dana' },
+      { key: '1', label: '1–2 g.', long: 'jedna do dvije godine' },
+      { key: '2', label: '2–3 g.', long: 'dvije do tri godine' },
+      { key: '3', label: '3–4 g.', long: 'tri do četiri godine' },
+      { key: '4', label: '4–5 g.', long: 'četiri do pet godina' },
+      { key: '5', label: '5–6 g.', long: 'pet do šest godina' }
+    ];
 
+    const kind = s.bkKind || 'upis';
+    const needKid = kind === 'upis';
     const name = s.bkName || '';
     const phone = s.bkPhone || '';
     const mail = s.bkMail || '';
     const kid = s.bkKid || '';
     const age = s.bkAge || '';
+    const site = s.bkSite || '';
     const day = s.bkDay || '';
     const time = s.bkTime || '';
     const note = s.bkNote || '';
@@ -1029,57 +1828,69 @@ class Component extends DCLogic {
     const nameBad = tried && !okName(name);
     const phoneBad = tried && !okPhone(phone);
     const mailBad = tried && !okMail(mail);
-    const kidBad = tried && !okName(kid);
-    const ageBad = tried && !age;
+    const kidBad = tried && needKid && !okName(kid);
+    const ageBad = tried && needKid && !age;
+    const siteBad = tried && !site;
     const dayBad = tried && !day;
     const timeBad = tried && !time;
     const consentBad = tried && !consent;
-    const anyBad = nameBad || phoneBad || mailBad || kidBad || ageBad || dayBad || timeBad || consentBad;
+    const anyBad = nameBad || phoneBad || mailBad || kidBad || ageBad || siteBad || dayBad || timeBad || consentBad;
 
     const chosen = dayList.find((x) => x.key === day);
+    const chosenSite = siteList.find((x) => x.key === site);
+    const chosenAge = ageList.find((x) => x.key === age);
+    const blank = { bkSent: false, bkTried: false, bkDay: '', bkTime: '', bkNote: '', bkConsent: false };
     const bk = {
       ovCls: s.bkOpenDlg ? 'is-open' : '',
       top: (s.bkTop || 16) + 'px',
-      close: () => set(s.bkSent ? { bkOpenDlg: false, bkSent: false, bkTried: false, bkDay: '', bkTime: '', bkNote: '', bkConsent: false } : { bkOpenDlg: false }),
+      close: () => set(s.bkSent ? Object.assign({ bkOpenDlg: false }, blank) : { bkOpenDlg: false }),
       sent: !!s.bkSent,
       open: !s.bkSent,
       name: name, phone: phone, mail: mail, kid: kid, age: age, note: note, consent: consent,
+      needKid: needKid,
+      kUpis: needKid ? 'true' : 'false',
+      kInfo: needKid ? 'false' : 'true',
+      pickUpis: () => set({ bkKind: 'upis' }),
+      pickInfo: () => set({ bkKind: 'info' }),
+      cta: needKid ? 'Zakažite posjetu' : 'Zakažite razgovor',
       onName: (e) => set({ bkName: e.target.value }),
       onPhone: (e) => set({ bkPhone: e.target.value }),
       onMail: (e) => set({ bkMail: e.target.value }),
       onKid: (e) => set({ bkKid: e.target.value }),
-      onAge: (e) => set({ bkAge: e.target.value }),
       onNote: (e) => set({ bkNote: e.target.value }),
       onConsent: (e) => set({ bkConsent: !!e.target.checked }),
       nameCls: cls(nameBad), nameErr: nameBad, nameInv: inv(nameBad),
       phoneCls: cls(phoneBad), phoneErr: phoneBad, phoneInv: inv(phoneBad),
       mailCls: cls(mailBad), mailErr: mailBad, mailInv: inv(mailBad),
       kidCls: cls(kidBad), kidErr: kidBad, kidInv: inv(kidBad),
-      ageCls: cls(ageBad), ageErr: ageBad, ageInv: inv(ageBad),
-      dayErr: dayBad, timeErr: timeBad,
+      ageErr: ageBad, siteErr: siteBad, dayErr: dayBad, timeErr: timeBad,
       consentCls: cls(consentBad), consentErr: consentBad, consentInv: inv(consentBad),
       summaryErr: tried && anyBad,
+      sites: siteList.map((x) => ({ label: x.label, area: x.area, long: x.long, pressed: x.key === site ? 'true' : 'false', pick: () => set({ bkSite: x.key }) })),
       days: dayList.map((x) => ({ short: x.short, date: x.date, long: x.long, pressed: x.key === day ? 'true' : 'false', pick: () => set({ bkDay: x.key }) })),
-      ages: [3, 4, 5, 6, 7].map((n) => ({ n: n, label: n + (n === 3 || n === 4 ? ' godine' : ' godina'), pressed: String(n) === String(age) ? 'true' : 'false', pick: () => set({ bkAge: String(n) }) })),
+      ages: ageList.map((x) => ({ label: x.label, long: x.long, pressed: x.key === age ? 'true' : 'false', pick: () => set({ bkAge: x.key }) })),
       times: timeList.map((t) => ({ label: t, pressed: t === time ? 'true' : 'false', pick: () => set({ bkTime: t }) })),
       thanks: 'Hvala, ' + first(name) + '!',
-      when: 'Čekamo vas u ' + (chosen ? chosen.acc : '') + ' u ' + time + '.',
-      sub: 'Nazvat ćemo vas na ' + trim(phone) + ' da potvrdimo termin. Dolazite s djetetom: ' + trim(kid) + ' (' + age + ' g.).',
+      when: 'Čekamo vas u ' + (chosen ? chosen.acc : '') + ' u ' + time + ', vrtić ' + (chosenSite ? chosenSite.label : '') + '.',
+      sub: needKid
+        ? ('Nazvat ćemo vas na ' + trim(phone) + ' da potvrdimo termin. Dolazite s djetetom: ' + trim(kid) + ' (' + (chosenAge ? chosenAge.label : '') + ').')
+        : ('Nazvat ćemo vas na ' + trim(phone) + ' da potvrdimo termin. Dijete ne mora doći na informativni razgovor.'),
       submit: (e) => {
         if (e && e.preventDefault) e.preventDefault();
-        if (okName(name) && okPhone(phone) && okMail(mail) && okName(kid) && age && day && time && consent) set({ bkSent: true, bkTried: false });
+        const kidOk = !needKid || (okName(kid) && age);
+        if (okName(name) && okPhone(phone) && okMail(mail) && kidOk && site && day && time && consent) set({ bkSent: true, bkTried: false });
         else set({ bkTried: true });
       },
-      reset: () => set({ bkSent: false, bkTried: false, bkDay: '', bkTime: '', bkNote: '', bkConsent: false })
+      reset: () => set(blank)
     };
 
     return {
       bk: bk,
       links: [
-        { label: 'Naša grupa', href: '#grupe' },
+        { label: 'Uzrasti', href: '#grupe' },
         { label: 'Dan u vrtiću', href: '#dan' },
-        { label: 'Posjeta', href: '#posjeta' },
-        { label: 'Kontakt', href: '#kontakt' }
+        { label: 'Ishrana', href: '#ishrana' },
+        { label: 'Gdje smo', href: '#kontakt' }
       ]
     };
   }

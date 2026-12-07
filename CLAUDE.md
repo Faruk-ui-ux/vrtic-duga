@@ -1,5 +1,7 @@
 # CLAUDE.md — Waldorfski dječji vrtić Duga (Split)
 
+> **Stanje (decembar 2026):** sajt je sada za Vrtić Bonum (Sarajevo, tri lokacije: Ciglane, Stup, Novi Grad), ne za Dugu. Dizajn u `design/` je ažuriran i ima nove sekcije: Ishrana (jelovnik), Naš prostor, Ko je uz vaše dijete (tim), obavijest za roditelje, kartu lokacija i novu formu (upis ili informativni razgovor, izbor vrtića). Tekst ispod je ostao iz prve verzije (Duga): za sekcije, forme i sadržaj vrijedi `design/Main.dc.html` i `design/Telefon.dc.html`, a pravila o razmaku, tipografiji i pristupačnosti i dalje važe.
+
 Prospect redizajn početne stranice. Dizajn je gotov u Claude Design canvasu (`design/`), a tvoj zadatak je napraviti pravi sajt od njega. Prvo pročitaj `README.md`.
 
 ## Što je ovo
