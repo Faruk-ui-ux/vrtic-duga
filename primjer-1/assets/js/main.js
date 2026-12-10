@@ -647,6 +647,7 @@ class Component extends DCLogic {
     const onClose = () => { if (this.lenis) this.lenis.start(); };
     document.addEventListener('click', onClick);
     dlg.addEventListener('close', onClose);
+    this._ntSetH = setH;
     this._nt = () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
@@ -669,33 +670,92 @@ class Component extends DCLogic {
     const h = inn && inn.querySelector('.vc-h');
     if (!ft || !hd || !lb || !h) return;
     const LBL = 'Obavijest za roditelje';
-    const N = [
-      { id: 'smicalica', chip: 'Smicalica', date: '23.12.', label: LBL, title: 'Novogodišnja smicalica',
+    const ALL = [
+      { id: 'smicalica', until: '2026-12-23', chip: 'Smicalica', date: '23.12.', label: LBL, title: 'Novogodišnja smicalica',
+        barN: 'Novogodišnja smicalica', barS: 'Smicalica', barD: ', 23.12.&nbsp;u&nbsp;10h',
+        popD: 'srijeda, 23.12. u 10h', popP: 'Cijena je 15 KM po djetetu. Uplatu predajte odgajateljicama do 21.12.',
         html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>srijedu, 23.12.2026. u 10 sati</mark> u vrtić dolaze glumci Udruženja Theater Factory (Snežana Bogićević, Ana Mia Karić, Jasenko Pašić i Adnan Kreso) s veselom novogodišnjom predstavom. Djeca učestvuju od prve minute, a poslije se slikaju s Djedom Mrazom.</p><p class="vc-p">Cijena je <mark>15 KM po djetetu</mark>. Za mlađu jasličku grupu (1–2 god.) predstava je besplatna, pa se plaća samo slikanje, <mark>5 KM</mark>. Uplatu predajte odgajateljicama <mark>do 21.12.</mark></p><p class="vc-p">Ako želite, donesite paketić za dijete u vrtić do ponedjeljka 21.12., s imenom djeteta.</p>' },
-      { id: 'zbor', chip: 'Sastanak', date: '15.12.', label: LBL, title: 'Roditeljski sastanak',
+      { id: 'zbor', until: '2026-12-15', chip: 'Sastanak', date: '15.12.', label: LBL, title: 'Roditeljski sastanak',
+        barN: 'Roditeljski sastanak', barS: 'Sastanak', barD: ', 15.12.&nbsp;u&nbsp;17h',
+        popD: 'utorak, 15.12. u 17h', popP: 'Zbor roditelja traje oko sat vremena. Djeca mogu ostati u igraonici.',
         html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">zbor roditelja održat će se u <mark>utorak, 15.12.2026. u 17 sati</mark> u vrtiću. Sastanak traje oko sat vremena, a djeca mogu ostati u igraonici uz odgajateljicu.</p><p class="vc-p">Na dnevnom redu su plan rada za drugo polugodište i izbor predstavnika roditelja. Pitanja možete poslati unaprijed na <mark>info@vrticbonum.org</mark>.</p>' },
-      { id: 'praznici', chip: 'Praznici', date: '31.12.', label: LBL, title: 'Radno vrijeme za praznike',
+      { id: 'praznici', until: '2026-12-31', chip: 'Praznici', date: '31.12.', label: LBL, title: 'Radno vrijeme za praznike',
+        barN: 'Radno vrijeme za praznike', barS: 'Praznici', barD: ', 31.12. do&nbsp;14h',
+        popD: 'četvrtak, 31.12.', popP: 'Vrtić radi do 14 sati. Prvog januara ne radi, a od 4.1. radimo redovno.',
         html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>četvrtak, 31.12.2026.</mark> vrtić radi skraćeno, <mark>do 14 sati</mark>. U <mark>petak, 1.1.2027.</mark> vrtić ne radi.</p><p class="vc-p">Od <mark>ponedjeljka, 4.1.</mark> radimo po redovnom rasporedu, od 07:00 do 18:00. Ako vam treba raniji ili kasniji dolazak, javite odgajateljici do 28.12.</p>' }
     ];
-    if (N.length < 2) return;
+    /* Svaka obavijest vrijedi do datuma "until" (uključujući taj dan), pa sama nestaje.
+       Za probu: dodaj ?danas=2026-12-16 u adresu. */
+    const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    let today = ymd(new Date());
+    try { const q = new URLSearchParams(location.search).get('danas'); if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) today = q; } catch (_) {}
+    const N = ALL.filter((n) => n.until >= today).sort((a, b) => (a.until < b.until ? -1 : 1)).slice(0, 5);
+    const banner = document.querySelector('.nb');
+    const nm = document.getElementById('nm');
+    const dropBar = () => { if (banner && banner.isConnected) { banner.remove(); if (this._ntSetH) this._ntSetH(); } };
     const SK = 'bonum.obavijesti.vidjeno';
     let seen = [];
-    try { seen = JSON.parse(sessionStorage.getItem(SK) || '[]') || []; } catch (_) { seen = []; }
-    const save = () => { try { sessionStorage.setItem(SK, JSON.stringify(seen)); } catch (_) {} };
+    try { seen = JSON.parse(localStorage.getItem(SK) || '[]') || []; } catch (_) { seen = []; }
+    const save = () => { try { localStorage.setItem(SK, JSON.stringify(seen)); } catch (_) {} };
     const isSeen = (n) => seen.indexOf(n.id) >= 0;
     const unseen = () => N.filter((n) => !isSeen(n)).length;
+    const firstUn = () => N.findIndex((n) => !isSeen(n));
+    if (!N.length) {
+      dropBar();
+      if (nm) nm.remove();
+      let t = 0;
+      const iv0 = setInterval(() => { document.querySelectorAll('.nt-open').forEach((b) => b.remove()); if (++t > 60) clearInterval(iv0); }, 100);
+      this._ntm = () => clearInterval(iv0);
+      return;
+    }
     const plNew = (n) => (n === 1 ? 'nova obavijest' : n < 5 ? 'nove obavijesti' : 'novih obavijesti');
     const ARR = (d) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"></path></svg>';
+    const multi = N.length > 1;
     const tabs = document.createElement('div');
     tabs.className = 'nt-tabs';
     tabs.setAttribute('role', 'tablist');
     tabs.setAttribute('aria-label', 'Obavijesti za roditelje');
+    tabs.hidden = !multi;
     hd.insertAdjacentElement('afterend', tabs);
     const pn = document.createElement('div');
     pn.className = 'nt-pn';
+    pn.hidden = !multi;
     pn.innerHTML = '<button type="button" class="nt-pb nt-prev">' + ARR('M19 12H5M11 6l-6 6 6 6') + 'Prethodna</button><button type="button" class="nt-pb nt-next">Sljedeća' + ARR('M5 12h14M13 6l6 6-6 6') + '</button>';
     ft.insertAdjacentElement('beforebegin', pn);
+    const go = banner && banner.querySelector('.nt-go');
+    let more = null;
+    const mg = nm && nm.querySelector('.nm-go');
+    if (mg) {
+      more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'nm-more';
+      mg.insertAdjacentElement('afterend', more);
+    }
     let cur = 0;
+    const front = () => {
+      const u = unseen();
+      const f = N[Math.max(0, firstUn())];
+      if (u === 0) { dropBar(); if (nm && nm.isConnected && !nm.open) nm.remove(); return; }
+      const tt = banner && banner.querySelector('.nb-w');
+      if (tt) tt.innerHTML = '<span class="nb-n">' + f.barN + '</span><span class="nb-s">' + f.barS + '</span>' + f.barD;
+      if (go) {
+        if (u > 1) {
+          go.innerHTML = 'Pročitajte<span class="nt-m"> sve</span><span class="nt-n" aria-hidden="true">' + u + '</span>';
+          go.setAttribute('aria-label', 'Pročitajte obavijesti, ' + u + ' ' + plNew(u));
+        } else {
+          go.innerHTML = 'Pročitajte<span class="nb-o"> obavijest</span>';
+          go.removeAttribute('aria-label');
+        }
+      }
+      if (nm) {
+        const set = (s, v) => { const e = nm.querySelector(s); if (e) e.textContent = v; };
+        set('.nzc-h', f.title); set('.nzc-d', f.popD); set('.nzc-p', f.popP);
+      }
+      if (more) {
+        more.hidden = u < 2;
+        more.textContent = 'Još ' + (u - 1) + ((u - 1) === 1 ? ' obavijest' : ' obavijesti');
+      }
+    };
     const badges = () => {
       const u = unseen();
       document.querySelectorAll('.nt-open').forEach((b) => {
@@ -713,35 +773,22 @@ class Component extends DCLogic {
       pv.disabled = cur === 0; nx.disabled = cur === N.length - 1;
       pv.classList.toggle('is-off', cur === 0); nx.classList.toggle('is-off', cur === N.length - 1);
     };
-    const show = (i, mark) => {
+    const mark = (n) => { if (!isSeen(n)) { seen.push(n.id); save(); } };
+    const show = (i, doMark) => {
       cur = Math.max(0, Math.min(N.length - 1, i));
       const n = N[cur];
       lb.textContent = n.label;
       h.textContent = n.title;
       inn.querySelectorAll('.vc-hi, .vc-p').forEach((e) => e.remove());
       pn.insertAdjacentHTML('beforebegin', n.html);
-      if (mark && !isSeen(n)) { seen.push(n.id); save(); }
+      if (doMark) mark(n);
       paint(); badges();
-      dlg.setAttribute('aria-label', 'Obavijest ' + (cur + 1) + ' od ' + N.length + ': ' + n.title);
+      dlg.setAttribute('aria-label', multi ? 'Obavijest ' + (cur + 1) + ' od ' + N.length + ': ' + n.title : n.title);
     };
     const focusSel = () => { const s = tabs.querySelector('[aria-selected="true"]'); if (s) s.focus({ preventScroll: true }); };
-    const go = document.querySelector('.nb .nt-go');
-    if (go) {
-      go.innerHTML = 'Pročitajte<span class="nt-m"> sve</span><span class="nt-n" aria-hidden="true">' + N.length + '</span>';
-      go.setAttribute('aria-label', 'Pročitajte obavijesti, ukupno ' + N.length);
-    }
-    const nm = document.getElementById('nm');
-    const mg = nm && nm.querySelector('.nm-go');
-    let more = null;
-    if (mg) {
-      more = document.createElement('button');
-      more.type = 'button';
-      more.className = 'nm-more';
-      more.textContent = 'Još ' + (N.length - 1) + (N.length - 1 === 1 ? ' obavijest' : ' obavijesti');
-      mg.insertAdjacentElement('afterend', more);
-    }
-    show(0, false);
-    const openPaper = () => { if (dlg.open) return; try { dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } catch (_) {} };
+    const start = () => Math.max(0, firstUn());
+    show(start(), false);
+    front();
     const onClick = (e) => {
       const t = e.target;
       if (!t || !t.closest) return;
@@ -749,9 +796,7 @@ class Component extends DCLogic {
       if (tb && dlg.contains(tb)) { show(+tb.getAttribute('data-i'), true); focusSel(); return; }
       if (t.closest('.nt-prev') && cur > 0) { show(cur - 1, true); return; }
       if (t.closest('.nt-next') && cur < N.length - 1) { show(cur + 1, true); return; }
-      if (t.closest('.nt-open')) { const u = N.findIndex((n) => !isSeen(n)); show(u < 0 ? 0 : u, false); return; }
-      if (t.closest('.nt-go')) { show(0, false); return; }
-      if (t.closest('.nm-more')) { if (nm && nm.open) nm.close(); show(0, false); openPaper(); }
+      if (t.closest('.nt-open, .nt-go, .nm-go, .nm-more')) { show(start(), false); return; }
     };
     const onKey = (e) => {
       if (!e.target || !e.target.closest || !e.target.closest('.nt-tab')) return;
@@ -763,15 +808,25 @@ class Component extends DCLogic {
       else return;
       e.preventDefault(); show(i, true); focusSel();
     };
+    const onNmMore = (e) => {
+      if (!e.target || !e.target.closest || !e.target.closest('.nm-more')) return;
+      if (nm && nm.open) nm.close();
+      try { if (!dlg.open) { dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } } catch (_) {}
+    };
     document.addEventListener('click', onClick);
+    document.addEventListener('click', onNmMore);
     document.addEventListener('keydown', onKey);
-    const mo = new MutationObserver(() => { if (dlg.open) { const n = N[cur]; if (!isSeen(n)) { seen.push(n.id); save(); paint(); badges(); } } });
+    const mo = new MutationObserver(() => {
+      if (dlg.open) { mark(N[cur]); paint(); badges(); }
+      else { front(); }
+    });
     mo.observe(dlg, { attributes: true, attributeFilter: ['open'] });
     let tries = 0;
     const iv = setInterval(() => { badges(); if (document.querySelector('.nt-open') || ++tries > 60) clearInterval(iv); }, 100);
     this._ntm = () => {
       clearInterval(iv); mo.disconnect();
       document.removeEventListener('click', onClick);
+      document.removeEventListener('click', onNmMore);
       document.removeEventListener('keydown', onKey);
       tabs.remove(); pn.remove(); if (more) more.remove();
     };
