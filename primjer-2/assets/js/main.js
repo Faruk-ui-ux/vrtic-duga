@@ -655,6 +655,125 @@ class Component extends DCLogic {
       document.removeEventListener('click', onClick);
       dlg.removeEventListener('close', onClose);
       document.querySelectorAll('.nt-open').forEach((b) => b.remove());
+      if (this._ntm) { this._ntm(); this._ntm = null; }
+    };
+    this.initNoticeMulti();
+  }
+
+  initNoticeMulti() {
+    const dlg = document.getElementById('nt-dlg');
+    const inn = dlg && dlg.querySelector('.vc-in');
+    const ft = inn && inn.querySelector('.vc-ft');
+    const hd = inn && inn.querySelector('.vc-hd');
+    const lb = inn && inn.querySelector('.vc-lb');
+    const h = inn && inn.querySelector('.vc-h');
+    if (!ft || !hd || !lb || !h) return;
+    const LBL = 'Obavijest za roditelje';
+    const N = [
+      { id: 'smicalica', chip: 'Smicalica', date: '23.12.', label: LBL, title: 'Novogodišnja smicalica',
+        html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>srijedu, 23.12.2026. u 10 sati</mark> u vrtić dolaze glumci Udruženja Theater Factory (Snežana Bogićević, Ana Mia Karić, Jasenko Pašić i Adnan Kreso) s veselom novogodišnjom predstavom. Djeca učestvuju od prve minute, a poslije se slikaju s Djedom Mrazom.</p><p class="vc-p">Cijena je <mark>15 KM po djetetu</mark>. Za mlađu jasličku grupu (1–2 god.) predstava je besplatna, pa se plaća samo slikanje, <mark>5 KM</mark>. Uplatu predajte odgajateljicama <mark>do 21.12.</mark></p><p class="vc-p">Ako želite, donesite paketić za dijete u vrtić do ponedjeljka 21.12., s imenom djeteta.</p>' },
+      { id: 'zbor', chip: 'Sastanak', date: '15.12.', label: LBL, title: 'Roditeljski sastanak',
+        html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">zbor roditelja održat će se u <mark>utorak, 15.12.2026. u 17 sati</mark> u vrtiću. Sastanak traje oko sat vremena, a djeca mogu ostati u igraonici uz odgajateljicu.</p><p class="vc-p">Na dnevnom redu su plan rada za drugo polugodište i izbor predstavnika roditelja. Pitanja možete poslati unaprijed na <mark>info@vrticbonum.org</mark>.</p>' },
+      { id: 'praznici', chip: 'Praznici', date: '31.12.', label: LBL, title: 'Radno vrijeme za praznike',
+        html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>četvrtak, 31.12.2026.</mark> vrtić radi skraćeno, <mark>do 14 sati</mark>. U <mark>petak, 1.1.2027.</mark> vrtić ne radi.</p><p class="vc-p">Od <mark>ponedjeljka, 4.1.</mark> radimo po redovnom rasporedu, od 07:00 do 18:00. Ako vam treba raniji ili kasniji dolazak, javite odgajateljici do 28.12.</p>' }
+    ];
+    if (N.length < 2) return;
+    const SK = 'bonum.obavijesti.vidjeno';
+    let seen = [];
+    try { seen = JSON.parse(sessionStorage.getItem(SK) || '[]') || []; } catch (_) { seen = []; }
+    const save = () => { try { sessionStorage.setItem(SK, JSON.stringify(seen)); } catch (_) {} };
+    const isSeen = (n) => seen.indexOf(n.id) >= 0;
+    const unseen = () => N.filter((n) => !isSeen(n)).length;
+    const plNew = (n) => (n === 1 ? 'nova obavijest' : n < 5 ? 'nove obavijesti' : 'novih obavijesti');
+    const ARR = (d) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"></path></svg>';
+    const tabs = document.createElement('div');
+    tabs.className = 'nt-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Obavijesti za roditelje');
+    hd.insertAdjacentElement('afterend', tabs);
+    const pn = document.createElement('div');
+    pn.className = 'nt-pn';
+    pn.innerHTML = '<button type="button" class="nt-pb nt-prev">' + ARR('M19 12H5M11 6l-6 6 6 6') + 'Prethodna</button><button type="button" class="nt-pb nt-next">Sljedeća' + ARR('M5 12h14M13 6l6 6-6 6') + '</button>';
+    ft.insertAdjacentElement('beforebegin', pn);
+    let cur = 0;
+    const badges = () => {
+      const u = unseen();
+      document.querySelectorAll('.nt-open').forEach((b) => {
+        const d = b.querySelector('.nt-dot');
+        b.setAttribute('aria-label', 'Obavijesti za roditelje' + (u ? ': ' + u + ' ' + plNew(u) : ''));
+        if (!d) return;
+        d.hidden = u === 0;
+        d.classList.toggle('nt-c', u > 1);
+        d.textContent = u > 1 ? String(u) : '';
+      });
+    };
+    const paint = () => {
+      tabs.innerHTML = N.map((n, i) => '<button type="button" role="tab" class="nt-tab" data-i="' + i + '" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? 0 : -1) + '"><span class="nt-tx">' + n.chip + '</span><span class="nt-tdt">' + n.date + '</span>' + (!isSeen(n) && i !== cur ? '<span class="nt-un" aria-hidden="true"></span><span class="nt-vh"> nova</span>' : '') + '</button>').join('');
+      const pv = pn.querySelector('.nt-prev'), nx = pn.querySelector('.nt-next');
+      pv.disabled = cur === 0; nx.disabled = cur === N.length - 1;
+      pv.classList.toggle('is-off', cur === 0); nx.classList.toggle('is-off', cur === N.length - 1);
+    };
+    const show = (i, mark) => {
+      cur = Math.max(0, Math.min(N.length - 1, i));
+      const n = N[cur];
+      lb.textContent = n.label;
+      h.textContent = n.title;
+      inn.querySelectorAll('.vc-hi, .vc-p').forEach((e) => e.remove());
+      pn.insertAdjacentHTML('beforebegin', n.html);
+      if (mark && !isSeen(n)) { seen.push(n.id); save(); }
+      paint(); badges();
+      dlg.setAttribute('aria-label', 'Obavijest ' + (cur + 1) + ' od ' + N.length + ': ' + n.title);
+    };
+    const focusSel = () => { const s = tabs.querySelector('[aria-selected="true"]'); if (s) s.focus({ preventScroll: true }); };
+    const go = document.querySelector('.nb .nt-go');
+    if (go) {
+      go.innerHTML = 'Pročitajte<span class="nt-m"> sve</span><span class="nt-n" aria-hidden="true">' + N.length + '</span>';
+      go.setAttribute('aria-label', 'Pročitajte obavijesti, ukupno ' + N.length);
+    }
+    const nm = document.getElementById('nm');
+    const mg = nm && nm.querySelector('.nm-go');
+    let more = null;
+    if (mg) {
+      more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'nm-more';
+      more.textContent = 'Još ' + (N.length - 1) + (N.length - 1 === 1 ? ' obavijest' : ' obavijesti');
+      mg.insertAdjacentElement('afterend', more);
+    }
+    show(0, false);
+    const openPaper = () => { if (dlg.open) return; try { dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } catch (_) {} };
+    const onClick = (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const tb = t.closest('.nt-tab');
+      if (tb && dlg.contains(tb)) { show(+tb.getAttribute('data-i'), true); focusSel(); return; }
+      if (t.closest('.nt-prev') && cur > 0) { show(cur - 1, true); return; }
+      if (t.closest('.nt-next') && cur < N.length - 1) { show(cur + 1, true); return; }
+      if (t.closest('.nt-open')) { const u = N.findIndex((n) => !isSeen(n)); show(u < 0 ? 0 : u, false); return; }
+      if (t.closest('.nt-go')) { show(0, false); return; }
+      if (t.closest('.nm-more')) { if (nm && nm.open) nm.close(); show(0, false); openPaper(); }
+    };
+    const onKey = (e) => {
+      if (!e.target || !e.target.closest || !e.target.closest('.nt-tab')) return;
+      let i = cur;
+      if (e.key === 'ArrowRight') i = (cur + 1) % N.length;
+      else if (e.key === 'ArrowLeft') i = (cur + N.length - 1) % N.length;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = N.length - 1;
+      else return;
+      e.preventDefault(); show(i, true); focusSel();
+    };
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    const mo = new MutationObserver(() => { if (dlg.open) { const n = N[cur]; if (!isSeen(n)) { seen.push(n.id); save(); paint(); badges(); } } });
+    mo.observe(dlg, { attributes: true, attributeFilter: ['open'] });
+    let tries = 0;
+    const iv = setInterval(() => { badges(); if (document.querySelector('.nt-open') || ++tries > 60) clearInterval(iv); }, 100);
+    this._ntm = () => {
+      clearInterval(iv); mo.disconnect();
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKey);
+      tabs.remove(); pn.remove(); if (more) more.remove();
     };
   }
 
