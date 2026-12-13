@@ -220,6 +220,32 @@ var pageLogic = null; // instanca iz dizajna (ima lenis)
 class DCLogic { constructor() { this.state = {}; this.props = {}; } setState(o) { Object.assign(this.state, o); } }
 class Component extends DCLogic {
   componentDidMount() {
+    this._ek = (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('.e-tab') : null;
+      if (!t) return;
+      const tabs = [].slice.call(document.querySelectorAll('.e-tab'));
+      const n = tabs.indexOf(t);
+      tabs.forEach((b, k) => {
+        const on = k === n;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.setAttribute('tabindex', on ? '0' : '-1');
+        const p = document.getElementById(b.getAttribute('aria-controls'));
+        if (p) { if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', ''); }
+      });
+    };
+    this._ekd = (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('.e-tab') : null;
+      if (!t) return;
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      if (!keys[e.key]) return;
+      const tabs = [].slice.call(document.querySelectorAll('.e-tab'));
+      const n = (tabs.indexOf(t) + keys[e.key] + tabs.length) % tabs.length;
+      e.preventDefault();
+      tabs[n].focus();
+      tabs[n].click();
+    };
+    document.addEventListener('click', this._ek);
+    document.addEventListener('keydown', this._ekd);
     this._click = (e) => {
       const path = (e.composedPath && e.composedPath()) || [];
       let hit = false;
@@ -251,10 +277,13 @@ class Component extends DCLogic {
     this.initFood();
     this.initLocs();
     this.initNotice('combo');
+    this.initLightbox();
     this.initNm('scroll');
     document.addEventListener('keydown', this._key);
   }
   componentWillUnmount() {
+    document.removeEventListener('click', this._ek);
+    document.removeEventListener('keydown', this._ekd);
     document.removeEventListener('click', this._click);
     document.removeEventListener('keydown', this._key);
     document.documentElement.classList.remove('vz-lock');
@@ -262,6 +291,7 @@ class Component extends DCLogic {
     if (this._lc) { this._lc.call(this); this._lc = null; }
     if (this._nm) { this._nm.call(this); this._nm = null; }
     if (this._nt) { this._nt.call(this); this._nt = null; }
+    if (this._lb) { this._lb.call(this); this._lb = null; }
     if (this.lenis) { this.lenis.destroy(); this.lenis = null; }
     if (window.gsap && this._tick) window.gsap.ticker.remove(this._tick);
     if (window.gsap && this._mq) window.gsap.ticker.remove(this._mq);
@@ -282,25 +312,52 @@ class Component extends DCLogic {
       if (root) root.classList.toggle('is-on-play', wants);
       if (b) b.setAttribute('aria-label', wants ? 'Zaustavite listanje slika' : 'Pokrenite listanje slika');
     };
+    var set = [], day = '';
+    var cap = function (el) {
+      var c = $('.fl-cap');
+      if (!c) return;
+      c.querySelector('.fl-ck').textContent = el.getAttribute('data-k') || '';
+      c.querySelector('.fl-ct').textContent = el.getAttribute('data-t') || '';
+    };
+    var dots = function () {
+      $$('.fl-dtb').forEach(function (b, k) {
+        var on = k === cur;
+        b.classList.toggle('is-on', on);
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    };
     var show = function (i) {
       var im = $$('.fl-img');
-      if (!im.length) return;
-      cur = (i + im.length) % im.length;
-      im.forEach(function (el, k) {
-        var on = k === cur;
-        el.classList.toggle('is-on', on);
-        el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (!im.length || !set.length) return;
+      cur = (i + set.length) % set.length;
+      var on = set[cur];
+      im.forEach(function (el) {
+        var is = el === on;
+        el.classList.toggle('is-on', is);
+        el.setAttribute('aria-hidden', is ? 'false' : 'true');
       });
+      cap(on);
+      dots();
     };
     var loop = function () {
       timer = setTimeout(function () {
         var root = $('.fl');
-        if (root && wants) {
+        if (root && wants && set.length > 1) {
           var r = root.getBoundingClientRect();
           if (r.bottom > 0 && r.top < (w.innerHeight || 900)) show(cur + 1);
         }
         loop();
       }, DUR);
+    };
+    var restart = function () { clearTimeout(timer); loop(); };
+    var setDay = function (dd) {
+      var im = $$('.fl-img');
+      var s = im.filter(function (el) { return el.getAttribute('data-d') === dd; });
+      if (!s.length) s = im;
+      day = dd; set = s;
+      s.forEach(function (el) { el.loading = 'eager'; });
+      show(0);
+      restart();
     };
     var eq = function () {
       var m = $$('.fl-ml'), mx = 0;
@@ -312,6 +369,18 @@ class Component extends DCLogic {
       var t = e.target;
       if (!t || !t.closest) return;
       if (t.closest('.fl-play')) { wants = !wants; sync(); return; }
+      if (t.closest('.fl-prev')) { show(cur - 1); restart(); return; }
+      if (t.closest('.fl-next')) { show(cur + 1); restart(); return; }
+      var db = t.closest('.fl-dtb');
+      if (db) { show($$('.fl-dtb').indexOf(db)); restart(); return; }
+      var pb = t.closest('.fl-dpb');
+      if (pb) {
+        var box = pb.closest('.fl-dp'), strip = box.querySelector('.fl-dps');
+        var k = [].slice.call(box.querySelectorAll('.fl-dpb')).indexOf(pb);
+        var fig = strip.querySelectorAll('figure')[k];
+        if (fig) strip.scrollTo({ left: fig.offsetLeft - (strip.clientWidth - fig.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
       var h = t.closest('.fl-dh');
       if (!h) return;
       var li = h.closest('.fl-day'), was = li.classList.contains('is-open');
@@ -320,9 +389,27 @@ class Component extends DCLogic {
         var b = dy.querySelector('.fl-dh');
         if (b) b.setAttribute('aria-expanded', 'false');
       });
-      if (!was) { li.classList.add('is-open'); h.setAttribute('aria-expanded', 'true'); }
+      if (!was) { li.classList.add('is-open'); h.setAttribute('aria-expanded', 'true'); setDay((h.id || '').replace('fl-h-', '')); }
+    };
+    this._fdKey = function (e) {
+      var t = e.target;
+      if (!t || !t.closest || !t.closest('.fl-ph')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); restart(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); restart(); }
+    };
+    this._fdScroll = function (e) {
+      var s = e.target;
+      if (!s || !s.classList || !s.classList.contains('fl-dps')) return;
+      var figs = [].slice.call(s.querySelectorAll('figure')), mid = s.scrollLeft + s.clientWidth / 2, best = 0, bd = 1e9;
+      figs.forEach(function (f, k) {
+        var dist = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid);
+        if (dist < bd) { bd = dist; best = k; }
+      });
+      [].slice.call(s.parentNode.querySelectorAll('.fl-dpb')).forEach(function (b, k) { b.classList.toggle('is-on', k === best); });
     };
     d.addEventListener('click', this._fdClick);
+    d.addEventListener('keydown', this._fdKey);
+    d.addEventListener('scroll', this._fdScroll, true);
     this._fdRes = function () { eq(); };
     w.addEventListener('resize', this._fdRes);
     eq();
@@ -336,12 +423,124 @@ class Component extends DCLogic {
       ro.observe(root);
     }
     sync();
-    loop();
+    setDay('pon');
     this._fd = function () {
       clearTimeout(timer);
       d.removeEventListener('click', this._fdClick);
+      d.removeEventListener('keydown', this._fdKey);
+      d.removeEventListener('scroll', this._fdScroll, true);
       w.removeEventListener('resize', this._fdRes);
       if (ro) ro.disconnect();
+    };
+  }
+
+  initLightbox() {
+    const d = document, w = window;
+    const items = [].slice.call(d.querySelectorAll('.vp-b'));
+    const old = d.getElementById('lb');
+    if (old) old.remove();
+    if (!items.length) return;
+    const ic = (p) => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>';
+    const box = d.createElement('div');
+    box.id = 'lb';
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Slike prostora, povećano');
+    box.setAttribute('data-lenis-prevent', '');
+    box.innerHTML = '<div class="lb-bg" data-lb-close="1"></div>'
+      + '<p class="lb-ct" aria-live="polite"></p>'
+      + '<button type="button" class="lb-n lb-prev" aria-label="Prethodna slika">' + ic('<path d="M15 5l-7 7 7 7"></path>') + '</button>'
+      + '<button type="button" class="lb-n lb-next" aria-label="Sljedeća slika">' + ic('<path d="M9 5l7 7-7 7"></path>') + '</button>'
+      + '<button type="button" class="lb-x" data-lb-close="1" aria-label="Zatvorite sliku">' + ic('<path d="M6 6l12 12M18 6L6 18"></path>') + '</button>'
+      + '<figure class="lb-f"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>';
+    d.body.appendChild(box);
+    const img = box.querySelector('.lb-img'), cap = box.querySelector('.lb-cap'), ct = box.querySelector('.lb-ct');
+    const closeBtn = box.querySelector('.lb-x'), prevB = box.querySelector('.lb-prev'), nextB = box.querySelector('.lb-next');
+    let cur = 0, last = null, open = false, sx = 0, sy = 0;
+    const src = (b) => { const im = b.querySelector('img'); return im.currentSrc || im.src; };
+    const show = (i) => {
+      cur = (i + items.length) % items.length;
+      const im = items[cur].querySelector('img');
+      img.classList.remove('is-in');
+      img.onload = () => requestAnimationFrame(() => img.classList.add('is-in'));
+      img.src = src(items[cur]);
+      img.alt = im.alt;
+      cap.textContent = im.alt;
+      ct.textContent = (cur + 1) + ' / ' + items.length;
+      [cur - 1, cur + 1].forEach((k) => { const p = new Image(); p.src = src(items[(k + items.length) % items.length]); });
+      if (img.complete && img.naturalWidth) img.onload();
+    };
+    const openAt = (i, e, trigger) => {
+      const H = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+      const tall = w.innerHeight >= H - 8;
+      if (tall) {
+        // iframe visok kao cijela stranica (canvas): prozor ide uz mjesto klika
+        const vis = w.innerWidth < 720 ? 844 : 900;
+        const y = (e && e.pageY) ? e.pageY : (trigger.getBoundingClientRect().top + (w.scrollY || 0));
+        const top = Math.max(0, Math.min(Math.round(y - vis / 2), H - vis));
+        box.classList.add('is-abs');
+        box.style.top = top + 'px';
+        box.style.height = vis + 'px';
+        box.style.setProperty('--lbh', vis + 'px');
+      } else {
+        box.classList.remove('is-abs');
+        box.style.top = '';
+        box.style.height = '';
+        box.style.setProperty('--lbh', w.innerHeight + 'px');
+        d.documentElement.classList.add('vz-lock');
+      }
+      last = trigger;
+      open = true;
+      show(i);
+      box.classList.add('is-open');
+      if (this.lenis) this.lenis.stop();
+      closeBtn.focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (!open) return;
+      open = false;
+      box.classList.remove('is-open');
+      d.documentElement.classList.remove('vz-lock');
+      if (this.lenis) this.lenis.start();
+      if (last && last.focus) last.focus({ preventScroll: true });
+    };
+    this._lbClick = (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const b = t.closest('.vp-b');
+      if (b) { e.preventDefault(); openAt(items.indexOf(b), e, b); return; }
+      if (!open || !box.contains(t)) return;
+      if (t.closest('.lb-prev')) show(cur - 1);
+      else if (t.closest('.lb-next')) show(cur + 1);
+      else if (t.closest('[data-lb-close]')) close();
+    };
+    this._lbKey = (e) => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+      else if (e.key === 'Tab') {
+        const f = [closeBtn, prevB, nextB];
+        const k = f.indexOf(d.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    };
+    this._lbTs = (e) => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; };
+    this._lbTe = (e) => {
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+    };
+    d.addEventListener('click', this._lbClick);
+    d.addEventListener('keydown', this._lbKey);
+    box.addEventListener('touchstart', this._lbTs, { passive: true });
+    box.addEventListener('touchend', this._lbTe, { passive: true });
+    this._lb = () => {
+      d.removeEventListener('click', this._lbClick);
+      d.removeEventListener('keydown', this._lbKey);
+      d.documentElement.classList.remove('vz-lock');
+      box.remove();
     };
   }
 
@@ -448,6 +647,7 @@ class Component extends DCLogic {
     const onClose = () => { if (this.lenis) this.lenis.start(); };
     document.addEventListener('click', onClick);
     dlg.addEventListener('close', onClose);
+    this._ntSetH = setH;
     this._nt = () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
@@ -456,6 +656,179 @@ class Component extends DCLogic {
       document.removeEventListener('click', onClick);
       dlg.removeEventListener('close', onClose);
       document.querySelectorAll('.nt-open').forEach((b) => b.remove());
+      if (this._ntm) { this._ntm(); this._ntm = null; }
+    };
+    this.initNoticeMulti();
+  }
+
+  initNoticeMulti() {
+    const dlg = document.getElementById('nt-dlg');
+    const inn = dlg && dlg.querySelector('.vc-in');
+    const ft = inn && inn.querySelector('.vc-ft');
+    const hd = inn && inn.querySelector('.vc-hd');
+    const lb = inn && inn.querySelector('.vc-lb');
+    const h = inn && inn.querySelector('.vc-h');
+    if (!ft || !hd || !lb || !h) return;
+    const LBL = 'Obavijest za roditelje';
+    const ALL = [
+      { id: 'smicalica', until: '2026-12-23', chip: 'Smicalica', date: '23.12.', label: LBL, title: 'Novogodišnja smicalica',
+        barN: 'Novogodišnja smicalica', barS: 'Smicalica', barD: ', 23.12.&nbsp;u&nbsp;10h',
+        popD: 'srijeda, 23.12. u 10h', popP: 'Cijena je 15 KM po djetetu. Uplatu predajte odgajateljicama do 21.12.',
+        html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>srijedu, 23.12.2026. u 10 sati</mark> u vrtić dolaze glumci Udruženja Theater Factory (Snežana Bogićević, Ana Mia Karić, Jasenko Pašić i Adnan Kreso) s veselom novogodišnjom predstavom. Djeca učestvuju od prve minute, a poslije se slikaju s Djedom Mrazom.</p><p class="vc-p">Cijena je <mark>15 KM po djetetu</mark>. Za mlađu jasličku grupu (1–2 god.) predstava je besplatna, pa se plaća samo slikanje, <mark>5 KM</mark>. Uplatu predajte odgajateljicama <mark>do 21.12.</mark></p><p class="vc-p">Ako želite, donesite paketić za dijete u vrtić do ponedjeljka 21.12., s imenom djeteta.</p>' },
+      { id: 'zbor', until: '2026-12-15', chip: 'Sastanak', date: '15.12.', label: LBL, title: 'Roditeljski sastanak',
+        barN: 'Roditeljski sastanak', barS: 'Sastanak', barD: ', 15.12.&nbsp;u&nbsp;17h',
+        popD: 'utorak, 15.12. u 17h', popP: 'Zbor roditelja traje oko sat vremena. Djeca mogu ostati u igraonici.',
+        html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">zbor roditelja održat će se u <mark>utorak, 15.12.2026. u 17 sati</mark> u vrtiću. Sastanak traje oko sat vremena, a djeca mogu ostati u igraonici uz odgajateljicu.</p><p class="vc-p">Na dnevnom redu su plan rada za drugo polugodište i izbor predstavnika roditelja. Pitanja možete poslati unaprijed na <mark>info@vrticbonum.org</mark>.</p>' },
+      { id: 'praznici', until: '2026-12-31', chip: 'Praznici', date: '31.12.', label: LBL, title: 'Radno vrijeme za praznike',
+        barN: 'Radno vrijeme za praznike', barS: 'Praznici', barD: ', 31.12. do&nbsp;14h',
+        popD: 'četvrtak, 31.12.', popP: 'Vrtić radi do 14 sati. Prvog januara ne radi, a od 4.1. radimo redovno.',
+        html: '<p class="vc-hi">Poštovani roditelji,</p><p class="vc-p">u <mark>četvrtak, 31.12.2026.</mark> vrtić radi skraćeno, <mark>do 14 sati</mark>. U <mark>petak, 1.1.2027.</mark> vrtić ne radi.</p><p class="vc-p">Od <mark>ponedjeljka, 4.1.</mark> radimo po redovnom rasporedu, od 07:00 do 18:00. Ako vam treba raniji ili kasniji dolazak, javite odgajateljici do 28.12.</p>' }
+    ];
+    /* Svaka obavijest vrijedi do datuma "until" (uključujući taj dan), pa sama nestaje.
+       Za probu: dodaj ?danas=2026-12-16 u adresu. */
+    const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    let today = ymd(new Date());
+    try { const q = new URLSearchParams(location.search).get('danas'); if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) today = q; } catch (_) {}
+    const N = ALL.filter((n) => n.until >= today).sort((a, b) => (a.until < b.until ? -1 : 1)).slice(0, 5);
+    const banner = document.querySelector('.nb');
+    const nm = document.getElementById('nm');
+    const dropBar = () => { if (banner && banner.isConnected) { banner.remove(); if (this._ntSetH) this._ntSetH(); } };
+    const SK = 'bonum.obavijesti.vidjeno';
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(SK) || '[]') || []; } catch (_) { seen = []; }
+    const save = () => { try { localStorage.setItem(SK, JSON.stringify(seen)); } catch (_) {} };
+    const isSeen = (n) => seen.indexOf(n.id) >= 0;
+    const unseen = () => N.filter((n) => !isSeen(n)).length;
+    const firstUn = () => N.findIndex((n) => !isSeen(n));
+    if (!N.length) {
+      dropBar();
+      if (nm) nm.remove();
+      let t = 0;
+      const iv0 = setInterval(() => { document.querySelectorAll('.nt-open').forEach((b) => b.remove()); if (++t > 60) clearInterval(iv0); }, 100);
+      this._ntm = () => clearInterval(iv0);
+      return;
+    }
+    const plNew = (n) => (n === 1 ? 'nova obavijest' : n < 5 ? 'nove obavijesti' : 'novih obavijesti');
+    const ARR = (d) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"></path></svg>';
+    const multi = N.length > 1;
+    const tabs = document.createElement('div');
+    tabs.className = 'nt-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Obavijesti za roditelje');
+    tabs.hidden = !multi;
+    hd.insertAdjacentElement('afterend', tabs);
+    const pn = document.createElement('div');
+    pn.className = 'nt-pn';
+    pn.hidden = !multi;
+    pn.innerHTML = '<button type="button" class="nt-pb nt-prev">' + ARR('M19 12H5M11 6l-6 6 6 6') + 'Prethodna</button><button type="button" class="nt-pb nt-next">Sljedeća' + ARR('M5 12h14M13 6l6 6-6 6') + '</button>';
+    ft.insertAdjacentElement('beforebegin', pn);
+    const go = banner && banner.querySelector('.nt-go');
+    let more = null;
+    const mg = nm && nm.querySelector('.nm-go');
+    if (mg) {
+      more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'nm-more';
+      mg.insertAdjacentElement('afterend', more);
+    }
+    let cur = 0;
+    const front = () => {
+      const u = unseen();
+      const f = N[Math.max(0, firstUn())];
+      if (u === 0) { dropBar(); if (nm && nm.isConnected && !nm.open) nm.remove(); return; }
+      const tt = banner && banner.querySelector('.nb-w');
+      if (tt) tt.innerHTML = '<span class="nb-n">' + f.barN + '</span><span class="nb-s">' + f.barS + '</span>' + f.barD;
+      if (go) {
+        if (u > 1) {
+          go.innerHTML = 'Pročitajte<span class="nt-m"> sve</span><span class="nt-n" aria-hidden="true">' + u + '</span>';
+          go.setAttribute('aria-label', 'Pročitajte obavijesti, ' + u + ' ' + plNew(u));
+        } else {
+          go.innerHTML = 'Pročitajte<span class="nb-o"> obavijest</span>';
+          go.removeAttribute('aria-label');
+        }
+      }
+      if (nm) {
+        const set = (s, v) => { const e = nm.querySelector(s); if (e) e.textContent = v; };
+        set('.nzc-h', f.title); set('.nzc-d', f.popD); set('.nzc-p', f.popP);
+      }
+      if (more) {
+        more.hidden = u < 2;
+        more.textContent = 'Još ' + (u - 1) + ((u - 1) === 1 ? ' obavijest' : ' obavijesti');
+      }
+    };
+    const badges = () => {
+      const u = unseen();
+      document.querySelectorAll('.nt-open').forEach((b) => {
+        const d = b.querySelector('.nt-dot');
+        b.setAttribute('aria-label', 'Obavijesti za roditelje' + (u ? ': ' + u + ' ' + plNew(u) : ''));
+        if (!d) return;
+        d.hidden = u === 0;
+        d.classList.toggle('nt-c', u > 1);
+        d.textContent = u > 1 ? String(u) : '';
+      });
+    };
+    const paint = () => {
+      tabs.innerHTML = N.map((n, i) => '<button type="button" role="tab" class="nt-tab" data-i="' + i + '" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? 0 : -1) + '"><span class="nt-tx">' + n.chip + '</span><span class="nt-tdt">' + n.date + '</span>' + (!isSeen(n) && i !== cur ? '<span class="nt-un" aria-hidden="true"></span><span class="nt-vh"> nova</span>' : '') + '</button>').join('');
+      const pv = pn.querySelector('.nt-prev'), nx = pn.querySelector('.nt-next');
+      pv.disabled = cur === 0; nx.disabled = cur === N.length - 1;
+      pv.classList.toggle('is-off', cur === 0); nx.classList.toggle('is-off', cur === N.length - 1);
+    };
+    const mark = (n) => { if (!isSeen(n)) { seen.push(n.id); save(); } };
+    const show = (i, doMark) => {
+      cur = Math.max(0, Math.min(N.length - 1, i));
+      const n = N[cur];
+      lb.textContent = n.label;
+      h.textContent = n.title;
+      inn.querySelectorAll('.vc-hi, .vc-p').forEach((e) => e.remove());
+      pn.insertAdjacentHTML('beforebegin', n.html);
+      if (doMark) mark(n);
+      paint(); badges();
+      dlg.setAttribute('aria-label', multi ? 'Obavijest ' + (cur + 1) + ' od ' + N.length + ': ' + n.title : n.title);
+    };
+    const focusSel = () => { const s = tabs.querySelector('[aria-selected="true"]'); if (s) s.focus({ preventScroll: true }); };
+    const start = () => Math.max(0, firstUn());
+    show(start(), false);
+    front();
+    const onClick = (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const tb = t.closest('.nt-tab');
+      if (tb && dlg.contains(tb)) { show(+tb.getAttribute('data-i'), true); focusSel(); return; }
+      if (t.closest('.nt-prev') && cur > 0) { show(cur - 1, true); return; }
+      if (t.closest('.nt-next') && cur < N.length - 1) { show(cur + 1, true); return; }
+      if (t.closest('.nt-open, .nt-go, .nm-go, .nm-more')) { show(start(), false); return; }
+    };
+    const onKey = (e) => {
+      if (!e.target || !e.target.closest || !e.target.closest('.nt-tab')) return;
+      let i = cur;
+      if (e.key === 'ArrowRight') i = (cur + 1) % N.length;
+      else if (e.key === 'ArrowLeft') i = (cur + N.length - 1) % N.length;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = N.length - 1;
+      else return;
+      e.preventDefault(); show(i, true); focusSel();
+    };
+    const onNmMore = (e) => {
+      if (!e.target || !e.target.closest || !e.target.closest('.nm-more')) return;
+      if (nm && nm.open) nm.close();
+      try { if (!dlg.open) { dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true }); if (this.lenis) this.lenis.stop(); } } catch (_) {}
+    };
+    document.addEventListener('click', onClick);
+    document.addEventListener('click', onNmMore);
+    document.addEventListener('keydown', onKey);
+    const mo = new MutationObserver(() => {
+      if (dlg.open) { mark(N[cur]); paint(); badges(); }
+      else { front(); }
+    });
+    mo.observe(dlg, { attributes: true, attributeFilter: ['open'] });
+    let tries = 0;
+    const iv = setInterval(() => { badges(); if (document.querySelector('.nt-open') || ++tries > 60) clearInterval(iv); }, 100);
+    this._ntm = () => {
+      clearInterval(iv); mo.disconnect();
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('click', onNmMore);
+      document.removeEventListener('keydown', onKey);
+      tabs.remove(); pn.remove(); if (more) more.remove();
     };
   }
 
@@ -643,10 +1016,10 @@ class Component extends DCLogic {
 
       // ulaz sekcija: skriva se samo ono što je ispod vidnog polja
       const groups = [
-        ['.head, .aj-head, .bd-head, .tt-copy, .bd-year, .contact, .f3-in', { y: 14 }],
+        ['.head, .aj-head, .bd-head, .tt-copy, .e-head, .bd-year, .contact, .f3-in', { y: 14 }],
         ['.bd-chips li', { y: 16, scale: 0.85, s: 0.05 }],
         ['.ug-c, .aj-c, .bd-c, .z3-i', { y: 36, s: 0.09 }],
-        ['.tt-ph, .bd-ph, .z3-ph, .contact-media, .aj-phs, .ug-cta, .aj-cta, .bd-cta, .z3-cta', { y: 32, scale: 0.97 }]
+        ['.tt-ph, .e-g, .bd-ph, .z3-ph, .contact-media, .aj-phs, .ug-cta, .aj-cta, .bd-cta, .z3-cta', { y: 32, scale: 0.97 }]
       ];
       groups.forEach((g) => {
         const els = q(g[0]).filter(below);
