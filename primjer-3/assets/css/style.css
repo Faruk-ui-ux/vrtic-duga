@@ -1558,8 +1558,8 @@ html.lenis,html.lenis body{height:auto}
 }
 .pg .nt-dlg.vC{width:min(720px,calc(100% - 32px))}
 .pg .vC .vc-hd{justify-content:flex-end}
-.pg .nt-dlg .nt-tabs{flex-wrap:nowrap;margin-top:16px}
-.pg .nt-dlg .nt-tab{position:relative;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:0;min-height:56px;padding:8px;border-radius:20px;text-align:center}
+.pg .nt-dlg .nt-tabs{flex-wrap:nowrap;margin-top:32px}
+.pg .nt-dlg .nt-tab{position:relative;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:0;min-height:56px;padding:8px 6px;border-radius:28px;text-align:center}
 .pg .nt-dlg .nt-tx{font:700 16px/20px var(--font-sans);letter-spacing:0;white-space:nowrap}
 .pg .nt-dlg .nt-tdt{font:500 15px/20px var(--font-sans);letter-spacing:0;white-space:nowrap}
 .pg .nt-dlg .nt-un{position:absolute;top:auto;bottom:12px;right:12px}
