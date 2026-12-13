@@ -890,6 +890,13 @@ class Component extends DCLogic {
     this._h1 = h1;
     this._h1w = this.splitMask(h1);
     if (this._h1w.length) { h1.classList.add('mk-pre'); setTimeout(() => { if (h1.classList.contains('mk-pre')) h1.classList.remove('mk-pre'); }, 4000); }
+    // sve iz hero-a se skriva ODMAH (prije nego se biblioteke učitaju), da nema bljeska pa skoka
+    const qa = (sel) => Array.prototype.slice.call(document.querySelectorAll(sel));
+    this._pre = [].concat(qa('.hro-eb'), qa('.hro-copy .lead'), qa('.hro-copy .btns > *'), qa('.vr-hd__bar'));
+    this._preImg = qa('.hro-media img');
+    this._pre.forEach((e) => { e.style.transition = 'none'; e.style.willChange = 'transform, opacity'; e.style.opacity = '0'; e.style.transform = e.classList.contains('vr-hd__bar') ? 'translateY(-24px)' : 'translateY(28px)'; });
+    this._preImg.forEach((e) => { e.style.transition = 'none'; e.style.willChange = 'transform'; e.style.transform = 'scale(1.08)'; });
+    setTimeout(() => { if (!this._heroIn) { this._pre.concat(this._preImg).forEach((e) => { e.style.transition = ''; e.style.transform = ''; e.style.opacity = ''; e.style.willChange = ''; }); } }, 4000);
     const libs = [['gsap', 'assets/js/vendor/gsap.min.js'], ['ScrollTrigger', 'assets/js/vendor/ScrollTrigger.min.js'], ['Lenis', 'assets/js/vendor/lenis.min.js']];
     const next = (i) => {
       if (i >= libs.length) return Promise.resolve();
@@ -942,17 +949,21 @@ class Component extends DCLogic {
     };
 
     // 1) Pri učitavanju: samo hero (uvijek u vidnom polju). Ništa drugo se ne skriva unaprijed.
-    const hero = [].concat(q('.hro-eb'), this._h1w && this._h1w.length ? [] : q('.hro-copy .h1'), q('.hro-copy .lead'), q('.hro-copy .btns > *'));
-    if (hero.length) lift(hero, { y: 28, s: 0.09, delay: 0.1 });
+    this._heroIn = true;
+    const clean = (els) => () => els.forEach((e) => { e.style.transition = ''; e.style.transform = ''; e.style.opacity = ''; e.style.willChange = ''; });
+    const rise = (els, delay, stagger) => els.length && gsap.fromTo(els, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay, stagger: stagger || 0, overwrite: true, onComplete: clean(els) });
+    rise(q('.hro-eb'), 0.05);
     if (this._h1w && this._h1w.length) {
       gsap.set(this._h1w, { yPercent: 110 });
       this._h1.classList.remove('mk-pre');
-      gsap.to(this._h1w, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.07, delay: 0.1, clearProps: 'transform' });
-    }
+      gsap.to(this._h1w, { yPercent: 0, duration: 1.1, ease: 'power3.out', stagger: 0.06, delay: 0.15, clearProps: 'transform' });
+    } else rise(q('.hro-copy .h1'), 0.15);
+    rise(q('.hro-copy .lead'), 0.5);
+    rise(q('.hro-copy .btns > *'), 0.65, 0.09);
     const media = q('.hro-media img');
-    const mediaIn = media.length ? gsap.fromTo(media, { scale: 1.08 }, { scale: 1, duration: 1.6, ease: 'power2.out', clearProps: 'transform' }) : null;
+    const mediaIn = media.length ? gsap.fromTo(media, { scale: 1.08 }, { scale: 1, duration: 1.8, ease: 'power2.out', clearProps: 'transform,willChange,transition' }) : null;
     const bar = q('.vr-hd__bar');
-    if (bar.length) gsap.fromTo(bar, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.1, clearProps: 'transform,opacity' });
+    if (bar.length) gsap.fromTo(bar, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.05, onComplete: clean(bar) });
 
     // 2) Sve vezano uz skrol se uključuje tek kad se stranica stvarno skrola (kotačić, dodir, tipke).
     //    U visokom okviru bez skrola (canvas) ništa se ne skriva, pa nikad ne ostane prazan dio.
