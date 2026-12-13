@@ -716,6 +716,7 @@ class Component extends DCLogic {
     tabs.setAttribute('role', 'tablist');
     tabs.setAttribute('aria-label', 'Obavijesti za roditelje');
     tabs.hidden = !multi;
+    tabs.classList.toggle('nt-tabs--s', N.length > 3);
     hd.insertAdjacentElement('afterend', tabs);
     const pn = document.createElement('div');
     pn.className = 'nt-pn';
