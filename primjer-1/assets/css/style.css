@@ -1536,10 +1536,14 @@ html.lenis,html.lenis body{height:auto}
 .pg .f-ic a,.pg .nt-open{border-color:color-mix(in srgb,var(--ink) 55%,#fff)}
 .pg .lcc .lcc-tab{border-color:color-mix(in srgb,var(--t-500,var(--sky-500)) 65%,var(--ink))}
 .pg .lcc .lcc-tab[aria-selected="true"]{border-color:var(--ink)}
-.pg .nm.nzC{border:1px solid color-mix(in srgb,var(--sun-500) 65%,var(--ink))}
-.pg .nzC .nzc-ic{background:var(--sun-500);color:var(--ink);border:1px solid color-mix(in srgb,var(--sun-500) 65%,var(--ink))}
-.pg .nzC .nm-lb{color:var(--ink)}
-.pg .nzC .nzc-d{color:var(--ink);padding:0 var(--space-2);background:linear-gradient(transparent 62%,var(--sun-500) 62% 92%,transparent 92%)}
+.pg{--nz:#A52E84;--nz-on:#fff;--nz-t:#A52E84}
+.pg .nm.nzC{border:2px solid color-mix(in srgb,var(--nz) 70%,var(--ink));background:color-mix(in srgb,var(--nz) 9%,#fff)}
+.pg .nzC .nzc-ic{background:var(--nz);color:var(--nz-on);border:0}
+.pg .nzC .nm-lb{color:var(--nz-t)}
+.pg .nzC .nzc-d{color:var(--ink);padding:0 var(--space-2);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--nz) 32%,transparent) 62% 92%,transparent 92%)}
+.pg .nzC .nm-go.vr-btn--primary{background:var(--nz);color:var(--nz-on);border-color:color-mix(in srgb,var(--nz) 70%,var(--ink));--bd:color-mix(in srgb,var(--nz) 70%,var(--ink))}
+.pg .nzC .nm-more{color:var(--nz-t)}
+.pg .nzC .nm-more:hover{background:color-mix(in srgb,var(--nz) 12%,transparent)}
 @media (max-width:719px){
 .pg .nm .nm-x{width:48px;min-width:48px;padding:0}
 }
@@ -1739,6 +1743,7 @@ html.vz-lock body{overflow:clip}
 .pg .e-sc{border:0;background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(86,58,150,.07)}
 .pg .e-hi{color:var(--p-d)}
 .pg .nb .nt-go .nt-n{--nc:var(--p-d)}
+.pg{--nz:#5F37AD;--nz-on:#fff;--nz-t:#5F37AD}
 
 /* ===== sajt (izvan dizajn canvasa) ===== */
 [hidden]{display:none !important}
